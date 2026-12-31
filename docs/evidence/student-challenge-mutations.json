@@ -1,10 +1,10 @@
 {
-  "recordedAt": "2026-12-31T20:34:26.626Z",
+  "recordedAt": "2026-12-31T22:58:11.937Z",
   "baselinePassed": 8,
   "baselineBuildPassed": true,
   "baselineBundle": {
-    "file": "challenge-kit-C5YnNMDR.js index-hu0e2-ru.js runtime-DzPTCDvi.js student-challenge-BAl3zVCj.js",
-    "sha256": "794cef17c1315a042ec4a9b865b091241a3378b691c7171ca486dc8430ae2624"
+    "file": "challenge-kit-C5YnNMDR.js index-CDHjXIlB.js runtime-DzPTCDvi.js student-challenge-EWrkYtVa.js",
+    "sha256": "8fd78fde7e6769c2dec431171987d0317cb42c0b4f06a8e8b32a529a5905b6be"
   },
   "validationCommand": "npm run build",
   "sources": {
@@ -24,7 +24,7 @@
       "name": "inverted oral scorer",
       "owner": "The Byzantine Challenge the worked program wins exactly as predicted: oral-three 1, oral-four 0, signed-full 0, signed-short 1",
       "failureMessages": [
-        "AssertionError: oral-three 1: expected false to be true // Object.is equality\n    at /tmp/byzantine-broadcast-challenge-mutations-P1lBph/src/challenge/bb-game.test.ts:15:111\n    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)\n    at async file:///home/claude/crypto-lab-byzantine-broadcast/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:20"
+        "AssertionError: oral-three 1: expected false to be true // Object.is equality\n    at /tmp/byzantine-broadcast-challenge-mutations-lNDsng/src/challenge/bb-game.test.ts:15:111\n    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)\n    at async file:///home/claude/crypto-lab-byzantine-broadcast/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:20"
       ],
       "otherFailures": [
         "The Byzantine Challenge the control and the starter never win",
@@ -33,8 +33,8 @@
       "typecheckPassed": true,
       "buildPassed": true,
       "productionBundle": {
-        "file": "challenge-kit-C5YnNMDR.js index-wG8KUY3t.js runtime-DzPTCDvi.js student-challenge-BnqOVj06.js",
-        "sha256": "e326fdbb4ce20604af1b8056413809dfda52dbff013b7b8b611a0c527a3b1372"
+        "file": "challenge-kit-C5YnNMDR.js index-Di8JZyyO.js runtime-DzPTCDvi.js student-challenge-Bm7rotiF.js",
+        "sha256": "de5eb05f6f61f04cdd4e8a498e569d959733902cf343b21affd6db9195ef5596"
       },
       "productionBundleChanged": true,
       "mutatedSha256": {
@@ -46,7 +46,7 @@
       "name": "inverted signed scorer",
       "owner": "The Byzantine Challenge the worked program wins exactly as predicted: oral-three 1, oral-four 0, signed-full 0, signed-short 1",
       "failureMessages": [
-        "AssertionError: signed-full 1: expected true to be false // Object.is equality\n    at /tmp/byzantine-broadcast-challenge-mutations-P1lBph/src/challenge/bb-game.test.ts:15:111\n    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)\n    at async file:///home/claude/crypto-lab-byzantine-broadcast/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:20"
+        "AssertionError: signed-full 1: expected true to be false // Object.is equality\n    at /tmp/byzantine-broadcast-challenge-mutations-lNDsng/src/challenge/bb-game.test.ts:15:111\n    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)\n    at async file:///home/claude/crypto-lab-byzantine-broadcast/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:20"
       ],
       "otherFailures": [
         "The Byzantine Challenge the control and the starter never win",
@@ -57,8 +57,8 @@
       "typecheckPassed": true,
       "buildPassed": true,
       "productionBundle": {
-        "file": "challenge-kit-C5YnNMDR.js index-CLiqI7q8.js runtime-DzPTCDvi.js student-challenge-BTd7ylBq.js",
-        "sha256": "bd5b0861ff56def2714615d70d899bceab40c47099f109f997d65ea18c729cbf"
+        "file": "challenge-kit-C5YnNMDR.js index-DyftrMyk.js runtime-DzPTCDvi.js student-challenge-Ct1NJrKf.js",
+        "sha256": "d3dcba89c597219fd2e661ec6c9fdeaf26633167fd2baf314d4880d79c4cb015"
       },
       "productionBundleChanged": true,
       "mutatedSha256": {
@@ -70,7 +70,7 @@
       "name": "relaying not cut short in signed-short",
       "owner": "The Byzantine Challenge the worked program wins exactly as predicted: oral-three 1, oral-four 0, signed-full 0, signed-short 1",
       "failureMessages": [
-        "AssertionError: signed-short 1: expected false to be true // Object.is equality\n    at /tmp/byzantine-broadcast-challenge-mutations-P1lBph/src/challenge/bb-game.test.ts:15:111\n    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)\n    at async file:///home/claude/crypto-lab-byzantine-broadcast/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:20"
+        "AssertionError: signed-short 1: expected false to be true // Object.is equality\n    at /tmp/byzantine-broadcast-challenge-mutations-lNDsng/src/challenge/bb-game.test.ts:15:111\n    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)\n    at async file:///home/claude/crypto-lab-byzantine-broadcast/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:20"
       ],
       "otherFailures": [
         "The Byzantine Challenge setup: the traitors, the loyal lieutenants and the rounds; the traitor lieutenant comes from the random byte",
@@ -79,8 +79,8 @@
       "typecheckPassed": true,
       "buildPassed": true,
       "productionBundle": {
-        "file": "challenge-kit-C5YnNMDR.js index-D4TTqP8J.js runtime-DzPTCDvi.js student-challenge-DVntoU0A.js",
-        "sha256": "c9f1e31f8db241a7792e5068c45553cdd704a4ca4fa33928c4da07d5cd6fd009"
+        "file": "challenge-kit-C5YnNMDR.js index-Bp8-F5kx.js runtime-DzPTCDvi.js student-challenge-DN0IRLnP.js",
+        "sha256": "1c5ffbae663b21a31ba847a5b2c73632eefbfe61fcbe6df9d6c44c87d7fb5cd3"
       },
       "productionBundleChanged": true,
       "mutatedSha256": {
@@ -92,14 +92,14 @@
       "name": "setup callable twice",
       "owner": "The Byzantine Challenge FAIL-CLOSED: setup with arguments or twice, an answer before setup, a malformed or rule-breaking plan, sticky failure, a closed game",
       "failureMessages": [
-        "Error: promise resolved \"{ exercise: 'oral-three', n: 3, …(7) }\" instead of rejecting\n    at _Assertion.__VITEST_REJECTS__ (file:///home/claude/crypto-lab-byzantine-broadcast/node_modules/vitest/dist/chunks/index.D5jWOaqm.js:2181:33)\n    at _Assertion.propertyGetter (file:///home/claude/crypto-lab-byzantine-broadcast/node_modules/chai/index.js:1607:27)\n    at Reflect.get (<anonymous>)\n    at Object.proxyGetter [as get] (file:///home/claude/crypto-lab-byzantine-broadcast/node_modules/chai/index.js:1696:22)\n    at /tmp/byzantine-broadcast-challenge-mutations-P1lBph/src/challenge/bb-game.test.ts:"
+        "Error: promise resolved \"{ exercise: 'oral-three', n: 3, …(7) }\" instead of rejecting\n    at _Assertion.__VITEST_REJECTS__ (file:///home/claude/crypto-lab-byzantine-broadcast/node_modules/vitest/dist/chunks/index.D5jWOaqm.js:2181:33)\n    at _Assertion.propertyGetter (file:///home/claude/crypto-lab-byzantine-broadcast/node_modules/chai/index.js:1607:27)\n    at Reflect.get (<anonymous>)\n    at Object.proxyGetter [as get] (file:///home/claude/crypto-lab-byzantine-broadcast/node_modules/chai/index.js:1696:22)\n    at /tmp/byzantine-broadcast-challenge-mutations-lNDsng/src/challenge/bb-game.test.ts:"
       ],
       "otherFailures": [],
       "typecheckPassed": true,
       "buildPassed": true,
       "productionBundle": {
-        "file": "challenge-kit-C5YnNMDR.js index-CzBZkbOr.js runtime-DzPTCDvi.js student-challenge-CW2TxokR.js",
-        "sha256": "1fcc749d43ae6f49fb90bbe5fa41f7fa209cd8939addc2e89bca9c3bb4174508"
+        "file": "challenge-kit-C5YnNMDR.js index-Buzynts1.js runtime-DzPTCDvi.js student-challenge-oCApmVO-.js",
+        "sha256": "1b5519fbfb65ba36b8178b0bbdbdadf98446d7aac102b2b3368a873cea2aa5ff"
       },
       "productionBundleChanged": true,
       "mutatedSha256": {
@@ -111,14 +111,14 @@
       "name": "setup arguments accepted",
       "owner": "The Byzantine Challenge FAIL-CLOSED: setup with arguments or twice, an answer before setup, a malformed or rule-breaking plan, sticky failure, a closed game",
       "failureMessages": [
-        "Error: promise resolved \"{ exercise: 'oral-three', n: 3, …(7) }\" instead of rejecting\n    at _Assertion.__VITEST_REJECTS__ (file:///home/claude/crypto-lab-byzantine-broadcast/node_modules/vitest/dist/chunks/index.D5jWOaqm.js:2181:33)\n    at _Assertion.propertyGetter (file:///home/claude/crypto-lab-byzantine-broadcast/node_modules/chai/index.js:1607:27)\n    at Reflect.get (<anonymous>)\n    at Object.proxyGetter [as get] (file:///home/claude/crypto-lab-byzantine-broadcast/node_modules/chai/index.js:1696:22)\n    at /tmp/byzantine-broadcast-challenge-mutations-P1lBph/src/challenge/bb-game.test.ts:"
+        "Error: promise resolved \"{ exercise: 'oral-three', n: 3, …(7) }\" instead of rejecting\n    at _Assertion.__VITEST_REJECTS__ (file:///home/claude/crypto-lab-byzantine-broadcast/node_modules/vitest/dist/chunks/index.D5jWOaqm.js:2181:33)\n    at _Assertion.propertyGetter (file:///home/claude/crypto-lab-byzantine-broadcast/node_modules/chai/index.js:1607:27)\n    at Reflect.get (<anonymous>)\n    at Object.proxyGetter [as get] (file:///home/claude/crypto-lab-byzantine-broadcast/node_modules/chai/index.js:1696:22)\n    at /tmp/byzantine-broadcast-challenge-mutations-lNDsng/src/challenge/bb-game.test.ts:"
       ],
       "otherFailures": [],
       "typecheckPassed": true,
       "buildPassed": true,
       "productionBundle": {
-        "file": "challenge-kit-C5YnNMDR.js index-Mjtjhsx8.js runtime-DzPTCDvi.js student-challenge-DrN4lCnp.js",
-        "sha256": "00eba37b6629c4a66b9afa1bdbeaf0114e5872067067cff6de152b838891a6f6"
+        "file": "challenge-kit-C5YnNMDR.js index-Dieb2iOq.js runtime-DzPTCDvi.js student-challenge-C2JrTLsK.js",
+        "sha256": "cf295da06f62f2fee7d43062aae96cea00d0b18cac76000805086343385f2fb2"
       },
       "productionBundleChanged": true,
       "mutatedSha256": {
@@ -130,14 +130,14 @@
       "name": "answer before setup accepted",
       "owner": "The Byzantine Challenge FAIL-CLOSED: setup with arguments or twice, an answer before setup, a malformed or rule-breaking plan, sticky failure, a closed game",
       "failureMessages": [
-        "Error: promise resolved \"{ won: false, …(4) }\" instead of rejecting\n    at _Assertion.__VITEST_REJECTS__ (file:///home/claude/crypto-lab-byzantine-broadcast/node_modules/vitest/dist/chunks/index.D5jWOaqm.js:2181:33)\n    at _Assertion.propertyGetter (file:///home/claude/crypto-lab-byzantine-broadcast/node_modules/chai/index.js:1607:27)\n    at Reflect.get (<anonymous>)\n    at Object.proxyGetter [as get] (file:///home/claude/crypto-lab-byzantine-broadcast/node_modules/chai/index.js:1696:22)\n    at /tmp/byzantine-broadcast-challenge-mutations-P1lBph/src/challenge/bb-game.test.ts:53:49\n    at proce"
+        "Error: promise resolved \"{ won: false, …(4) }\" instead of rejecting\n    at _Assertion.__VITEST_REJECTS__ (file:///home/claude/crypto-lab-byzantine-broadcast/node_modules/vitest/dist/chunks/index.D5jWOaqm.js:2181:33)\n    at _Assertion.propertyGetter (file:///home/claude/crypto-lab-byzantine-broadcast/node_modules/chai/index.js:1607:27)\n    at Reflect.get (<anonymous>)\n    at Object.proxyGetter [as get] (file:///home/claude/crypto-lab-byzantine-broadcast/node_modules/chai/index.js:1696:22)\n    at /tmp/byzantine-broadcast-challenge-mutations-lNDsng/src/challenge/bb-game.test.ts:53:49\n    at proce"
       ],
       "otherFailures": [],
       "typecheckPassed": true,
       "buildPassed": true,
       "productionBundle": {
-        "file": "challenge-kit-C5YnNMDR.js index-Bb7TN2MA.js runtime-DzPTCDvi.js student-challenge-D1YbPMJU.js",
-        "sha256": "0648f51f9dd45706e2938daf0f975809dffedd03c7280d828a93224ff5118b54"
+        "file": "challenge-kit-C5YnNMDR.js index-CMHyfKL6.js runtime-DzPTCDvi.js student-challenge-Ct4ZohdQ.js",
+        "sha256": "166fecee9c979f7f8b90977dcd67b83b92ca1e6be06041927b202a0a62d8f275"
       },
       "productionBundleChanged": true,
       "mutatedSha256": {
@@ -149,14 +149,14 @@
       "name": "forgotten sticky failure",
       "owner": "The Byzantine Challenge FAIL-CLOSED: setup with arguments or twice, an answer before setup, a malformed or rule-breaking plan, sticky failure, a closed game",
       "failureMessages": [
-        "Error: promise resolved \"{ exercise: 'oral-three', n: 3, …(7) }\" instead of rejecting\n    at _Assertion.__VITEST_REJECTS__ (file:///home/claude/crypto-lab-byzantine-broadcast/node_modules/vitest/dist/chunks/index.D5jWOaqm.js:2181:33)\n    at _Assertion.propertyGetter (file:///home/claude/crypto-lab-byzantine-broadcast/node_modules/chai/index.js:1607:27)\n    at Reflect.get (<anonymous>)\n    at Object.proxyGetter [as get] (file:///home/claude/crypto-lab-byzantine-broadcast/node_modules/chai/index.js:1696:22)\n    at /tmp/byzantine-broadcast-challenge-mutations-P1lBph/src/challenge/bb-game.test.ts:"
+        "Error: promise resolved \"{ exercise: 'oral-three', n: 3, …(7) }\" instead of rejecting\n    at _Assertion.__VITEST_REJECTS__ (file:///home/claude/crypto-lab-byzantine-broadcast/node_modules/vitest/dist/chunks/index.D5jWOaqm.js:2181:33)\n    at _Assertion.propertyGetter (file:///home/claude/crypto-lab-byzantine-broadcast/node_modules/chai/index.js:1607:27)\n    at Reflect.get (<anonymous>)\n    at Object.proxyGetter [as get] (file:///home/claude/crypto-lab-byzantine-broadcast/node_modules/chai/index.js:1696:22)\n    at /tmp/byzantine-broadcast-challenge-mutations-lNDsng/src/challenge/bb-game.test.ts:"
       ],
       "otherFailures": [],
       "typecheckPassed": true,
       "buildPassed": true,
       "productionBundle": {
-        "file": "challenge-kit-C5YnNMDR.js index-CwZOpMkZ.js runtime-DzPTCDvi.js student-challenge-aBzliSN3.js",
-        "sha256": "a3b4dcac04bd00f3ac093230584311d2091531590711ed359f98450c47d046ea"
+        "file": "challenge-kit-C5YnNMDR.js index-D1_Gqtoj.js runtime-DzPTCDvi.js student-challenge-YdkitAhP.js",
+        "sha256": "86c88bfb948732885b0cfacacb32d41b03d5a5e851fc492ea113169011bffd49"
       },
       "productionBundleChanged": true,
       "mutatedSha256": {
@@ -174,8 +174,8 @@
       "typecheckPassed": true,
       "buildPassed": true,
       "productionBundle": {
-        "file": "challenge-kit-C5YnNMDR.js index-DbMF3Bv9.js runtime-DzPTCDvi.js student-challenge-DHKmsuFm.js",
-        "sha256": "999e58e89d9bd8e00bbb659890337448cc3166c5aca0822991acf2a63a487a2b"
+        "file": "challenge-kit-C5YnNMDR.js index-WN8KuXBv.js runtime-DzPTCDvi.js student-challenge-mtUupXdx.js",
+        "sha256": "08252b467c2e7e229a9ce8752434cb025ad828e58897ced60edf4ad91909ad0a"
       },
       "productionBundleChanged": true,
       "mutatedSha256": {
@@ -187,14 +187,14 @@
       "name": "a round past the last accepted",
       "owner": "The Byzantine Challenge FAIL-CLOSED: setup with arguments or twice, an answer before setup, a malformed or rule-breaking plan, sticky failure, a closed game",
       "failureMessages": [
-        "Error: promise resolved \"{ won: false, …(4) }\" instead of rejecting\n    at _Assertion.__VITEST_REJECTS__ (file:///home/claude/crypto-lab-byzantine-broadcast/node_modules/vitest/dist/chunks/index.D5jWOaqm.js:2181:33)\n    at _Assertion.propertyGetter (file:///home/claude/crypto-lab-byzantine-broadcast/node_modules/chai/index.js:1607:27)\n    at Reflect.get (<anonymous>)\n    at Object.proxyGetter [as get] (file:///home/claude/crypto-lab-byzantine-broadcast/node_modules/chai/index.js:1696:22)\n    at /tmp/byzantine-broadcast-challenge-mutations-P1lBph/src/challenge/bb-game.test.ts:74:76\n    at proce"
+        "Error: promise resolved \"{ won: false, …(4) }\" instead of rejecting\n    at _Assertion.__VITEST_REJECTS__ (file:///home/claude/crypto-lab-byzantine-broadcast/node_modules/vitest/dist/chunks/index.D5jWOaqm.js:2181:33)\n    at _Assertion.propertyGetter (file:///home/claude/crypto-lab-byzantine-broadcast/node_modules/chai/index.js:1607:27)\n    at Reflect.get (<anonymous>)\n    at Object.proxyGetter [as get] (file:///home/claude/crypto-lab-byzantine-broadcast/node_modules/chai/index.js:1696:22)\n    at /tmp/byzantine-broadcast-challenge-mutations-lNDsng/src/challenge/bb-game.test.ts:74:76\n    at proce"
       ],
       "otherFailures": [],
       "typecheckPassed": true,
       "buildPassed": true,
       "productionBundle": {
-        "file": "challenge-kit-C5YnNMDR.js index-CT9ZdPaF.js runtime-DzPTCDvi.js student-challenge-DxO9YcEz.js",
-        "sha256": "a460049fe4d06b3ddb7c11baeb8b33b895c584d01849408179a6f3e1dc28c3a0"
+        "file": "challenge-kit-C5YnNMDR.js index-B20JaPOB.js runtime-DzPTCDvi.js student-challenge-DxYiGzO_.js",
+        "sha256": "6e2cec7717fb3694243b7ae8fecfe93ec3dba4416b5e857977dcf5b683ec16a7"
       },
       "productionBundleChanged": true,
       "mutatedSha256": {
@@ -206,14 +206,14 @@
       "name": "two oral messages to one receiver accepted",
       "owner": "The Byzantine Challenge FAIL-CLOSED: setup with arguments or twice, an answer before setup, a malformed or rule-breaking plan, sticky failure, a closed game",
       "failureMessages": [
-        "Error: promise resolved \"{ won: true, …(4) }\" instead of rejecting\n    at _Assertion.__VITEST_REJECTS__ (file:///home/claude/crypto-lab-byzantine-broadcast/node_modules/vitest/dist/chunks/index.D5jWOaqm.js:2181:33)\n    at _Assertion.propertyGetter (file:///home/claude/crypto-lab-byzantine-broadcast/node_modules/chai/index.js:1607:27)\n    at Reflect.get (<anonymous>)\n    at Object.proxyGetter [as get] (file:///home/claude/crypto-lab-byzantine-broadcast/node_modules/chai/index.js:1696:22)\n    at /tmp/byzantine-broadcast-challenge-mutations-P1lBph/src/challenge/bb-game.test.ts:81:58\n    at proces"
+        "Error: promise resolved \"{ won: true, …(4) }\" instead of rejecting\n    at _Assertion.__VITEST_REJECTS__ (file:///home/claude/crypto-lab-byzantine-broadcast/node_modules/vitest/dist/chunks/index.D5jWOaqm.js:2181:33)\n    at _Assertion.propertyGetter (file:///home/claude/crypto-lab-byzantine-broadcast/node_modules/chai/index.js:1607:27)\n    at Reflect.get (<anonymous>)\n    at Object.proxyGetter [as get] (file:///home/claude/crypto-lab-byzantine-broadcast/node_modules/chai/index.js:1696:22)\n    at /tmp/byzantine-broadcast-challenge-mutations-lNDsng/src/challenge/bb-game.test.ts:81:58\n    at proces"
       ],
       "otherFailures": [],
       "typecheckPassed": true,
       "buildPassed": true,
       "productionBundle": {
-        "file": "challenge-kit-C5YnNMDR.js index-TK-qT7w8.js runtime-DzPTCDvi.js student-challenge-DbWf0F5M.js",
-        "sha256": "6a8afc3c4e1d776d02c53a913e557e3888f76dca87391f293c61f62801c11969"
+        "file": "challenge-kit-C5YnNMDR.js index-yiPA3imZ.js runtime-DzPTCDvi.js student-challenge-PPkICPEF.js",
+        "sha256": "6d169d7e76d47929d39b36788afe5bb385a2b97045798b2b5dafc65e5f1fe0ee"
       },
       "productionBundleChanged": true,
       "mutatedSha256": {
@@ -231,8 +231,8 @@
       "typecheckPassed": true,
       "buildPassed": true,
       "productionBundle": {
-        "file": "challenge-kit-C5YnNMDR.js index-CPl-FEM-.js runtime-DzPTCDvi.js student-challenge-3c_RC59A.js",
-        "sha256": "70c2411b5331ccaa624565c4b4c5e9bbdb02e6e0372761a58931a1e7f473854e"
+        "file": "challenge-kit-C5YnNMDR.js index-DrUBZr-0.js runtime-DzPTCDvi.js student-challenge-CYUyQPvt.js",
+        "sha256": "2a0dced55b69f70c14500a57581defc109797b6516edb6c43dd26ced50957205"
       },
       "productionBundleChanged": true,
       "mutatedSha256": {
@@ -244,7 +244,7 @@
       "name": "traitor not drawn from the random byte",
       "owner": "The Byzantine Challenge setup: the traitors, the loyal lieutenants and the rounds; the traitor lieutenant comes from the random byte",
       "failureMessages": [
-        "AssertionError: expected { Object (exercise, n, ...) } to match object { Object (exercise, n, ...) }\n    at Proxy.<anonymous> (file:///home/claude/crypto-lab-byzantine-broadcast/node_modules/vitest/dist/chunks/index.D5jWOaqm.js:1767:10)\n    at Proxy.<anonymous> (file:///home/claude/crypto-lab-byzantine-broadcast/node_modules/vitest/dist/chunks/index.D5jWOaqm.js:1659:14)\n    at Proxy.methodWrapper (file:///home/claude/crypto-lab-byzantine-broadcast/node_modules/chai/index.js:1737:25)\n    at /tmp/byzantine-broadcast-challenge-mutations-P1lBph/src/challenge/bb-game.test.ts:29:15\n    at process.pr"
+        "AssertionError: expected { Object (exercise, n, ...) } to match object { Object (exercise, n, ...) }\n    at Proxy.<anonymous> (file:///home/claude/crypto-lab-byzantine-broadcast/node_modules/vitest/dist/chunks/index.D5jWOaqm.js:1767:10)\n    at Proxy.<anonymous> (file:///home/claude/crypto-lab-byzantine-broadcast/node_modules/vitest/dist/chunks/index.D5jWOaqm.js:1659:14)\n    at Proxy.methodWrapper (file:///home/claude/crypto-lab-byzantine-broadcast/node_modules/chai/index.js:1737:25)\n    at /tmp/byzantine-broadcast-challenge-mutations-lNDsng/src/challenge/bb-game.test.ts:29:15\n    at process.pr"
       ],
       "otherFailures": [
         "The Byzantine Challenge FAIL-CLOSED: setup with arguments or twice, an answer before setup, a malformed or rule-breaking plan, sticky failure, a closed game",
@@ -254,8 +254,8 @@
       "typecheckPassed": true,
       "buildPassed": true,
       "productionBundle": {
-        "file": "challenge-kit-C5YnNMDR.js index-DvrlbWUt.js runtime-DzPTCDvi.js student-challenge-CBIPjAox.js",
-        "sha256": "520cef07b006ac47c2faa7d320e28f59f28c8df054faf1a590d2c443642e9f30"
+        "file": "challenge-kit-C5YnNMDR.js index-D1rl7fVv.js runtime-DzPTCDvi.js student-challenge-C44lwC6r.js",
+        "sha256": "60b91c2f84adf5181f97990da798387ad42e5421fb7c3f3fd57a03965c43e505"
       },
       "productionBundleChanged": true,
       "mutatedSha256": {
@@ -267,14 +267,14 @@
       "name": "secrets not from crypto randomness",
       "owner": "The Byzantine Challenge draws 1 byte per oral game and 1 + 32·5 per signed game, and refuses a bad random source",
       "failureMessages": [
-        "AssertionError: expected 162 to be 161 // Object.is equality\n    at Object.randomBytes (/tmp/byzantine-broadcast-challenge-mutations-P1lBph/src/challenge/bb-game.test.ts:100:82)\n    at createBbGame (/tmp/byzantine-broadcast-challenge-mutations-P1lBph/src/challenge/bb-game.ts:151:26)\n    at /tmp/byzantine-broadcast-challenge-mutations-P1lBph/src/challenge/bb-game.test.ts:100:11\n    at file:///home/claude/crypto-lab-byzantine-broadcast/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:1695:35\n    at file:///home/claude/crypto-lab-byzantine-broadcast/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:"
+        "AssertionError: expected 162 to be 161 // Object.is equality\n    at Object.randomBytes (/tmp/byzantine-broadcast-challenge-mutations-lNDsng/src/challenge/bb-game.test.ts:100:82)\n    at createBbGame (/tmp/byzantine-broadcast-challenge-mutations-lNDsng/src/challenge/bb-game.ts:151:26)\n    at /tmp/byzantine-broadcast-challenge-mutations-lNDsng/src/challenge/bb-game.test.ts:100:11\n    at file:///home/claude/crypto-lab-byzantine-broadcast/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:1695:35\n    at file:///home/claude/crypto-lab-byzantine-broadcast/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:"
       ],
       "otherFailures": [],
       "typecheckPassed": true,
       "buildPassed": true,
       "productionBundle": {
-        "file": "challenge-kit-C5YnNMDR.js index-BBoMB-Ji.js runtime-DzPTCDvi.js student-challenge-DjpQZSN0.js",
-        "sha256": "17321197d74bf88f473616171de0280542c6eb68043fbf644f5c5a703eec832a"
+        "file": "challenge-kit-C5YnNMDR.js index-BPrJ7Gm1.js runtime-DzPTCDvi.js student-challenge-DZWgcLbh.js",
+        "sha256": "6e34a8b146536dc74966f7df59cd6c0e84d877668f5db2813c6162b54f07deb3"
       },
       "productionBundleChanged": true,
       "mutatedSha256": {
@@ -286,7 +286,7 @@
       "name": "the oral commander orders RETREAT",
       "owner": "The Byzantine Challenge the worked program wins exactly as predicted: oral-three 1, oral-four 0, signed-full 0, signed-short 1",
       "failureMessages": [
-        "AssertionError: oral-three 1: expected false to be true // Object.is equality\n    at /tmp/byzantine-broadcast-challenge-mutations-P1lBph/src/challenge/bb-game.test.ts:15:111\n    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)\n    at async file:///home/claude/crypto-lab-byzantine-broadcast/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:20"
+        "AssertionError: oral-three 1: expected false to be true // Object.is equality\n    at /tmp/byzantine-broadcast-challenge-mutations-lNDsng/src/challenge/bb-game.test.ts:15:111\n    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)\n    at async file:///home/claude/crypto-lab-byzantine-broadcast/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:20"
       ],
       "otherFailures": [
         "The Byzantine Challenge setup: the traitors, the loyal lieutenants and the rounds; the traitor lieutenant comes from the random byte",
@@ -295,8 +295,8 @@
       "typecheckPassed": true,
       "buildPassed": true,
       "productionBundle": {
-        "file": "challenge-kit-C5YnNMDR.js index-B3-hREdP.js runtime-DzPTCDvi.js student-challenge-D_pw05SF.js",
-        "sha256": "3caba83d3cd39fce9ca31d193cb9b139529bb03bb241943a302400ec443dc7df"
+        "file": "challenge-kit-C5YnNMDR.js index-DYqWAECe.js runtime-DzPTCDvi.js student-challenge-Cr7E4fSG.js",
+        "sha256": "a9f7075e5fe7a619b83d930f1fd04d4826140db57ed8295aac88baabf9ce494e"
       },
       "productionBundleChanged": true,
       "mutatedSha256": {
@@ -307,8 +307,8 @@
   ],
   "restoredPassed": 8,
   "restoredBundle": {
-    "file": "challenge-kit-C5YnNMDR.js index-hu0e2-ru.js runtime-DzPTCDvi.js student-challenge-BAl3zVCj.js",
-    "sha256": "794cef17c1315a042ec4a9b865b091241a3378b691c7171ca486dc8430ae2624"
+    "file": "challenge-kit-C5YnNMDR.js index-CDHjXIlB.js runtime-DzPTCDvi.js student-challenge-EWrkYtVa.js",
+    "sha256": "8fd78fde7e6769c2dec431171987d0317cb42c0b4f06a8e8b32a529a5905b6be"
   },
   "restored": true,
   "allKilled": true
