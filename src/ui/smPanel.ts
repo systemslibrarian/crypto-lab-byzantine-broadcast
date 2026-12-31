@@ -20,7 +20,7 @@ export function messageTable(id: string, run: SmRun, label: string): HTMLElement
       h('thead', {}, h('tr', {}, ...['Round', 'From → to', 'Order', 'Chain', 'Signatures', 'What the receiver did'].map((c) => h('th', { scope: 'col' }, c)))),
       h('tbody', {}, ...(run.records.length ? run.records : []).map((r, i) => h('tr', { 'data-row': String(i), 'data-round': String(r.round), 'data-fate': r.fate, class: r.sentBy === 'traitor' ? 'row-traitor' : '' },
         h('td', { class: 'num' }, String(r.round)),
-        h('td', {}, `${short(r.from)} → ${short(r.to)}`, r.sentBy === 'traitor' ? h('span', { class: 'msg-flag' }, ' (traitor)') : ''),
+        h('td', {}, short(r.from), r.sentBy === 'traitor' ? h('span', { class: 'msg-flag' }, ' (traitor)') : '', ` → ${short(r.to)}`),
         h('td', {}, r.value),
         h('td', {}, h('code', {}, chainText(r.chain))),
         h('td', {}, h('code', { class: 'sig-list' }, r.sigs.map(sigShort).join(' '))),

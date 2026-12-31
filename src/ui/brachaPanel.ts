@@ -55,7 +55,7 @@ export function renderBrachaPanel(root: HTMLElement): void {
           h('thead', {}, h('tr', {}, ...['Step', 'From → to', 'Message', 'What it did'].map((c) => h('th', { scope: 'col' }, c)))),
           h('tbody', {}, ...r.steps.map((s2) => h('tr', { 'data-step': String(s2.step), class: s.faulty.includes(s2.from) ? 'row-traitor' : '' },
             h('td', { class: 'num' }, String(s2.step)),
-            h('td', {}, `P${s2.from} → P${s2.to}`, s.faulty.includes(s2.from) ? h('span', { class: 'msg-flag' }, ' (faulty)') : ''),
+            h('td', {}, `P${s2.from}`, s.faulty.includes(s2.from) ? h('span', { class: 'msg-flag' }, ' (faulty)') : '', ` → P${s2.to}`),
             h('td', {}, `${s2.kind} ${s2.value}`),
             h('td', {}, s2.effect || '—'),
           ))),
