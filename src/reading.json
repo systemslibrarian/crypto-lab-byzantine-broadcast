@@ -1,0 +1,74 @@
+[
+  {
+    "label": "The problem and both algorithms",
+    "citation": "Leslie Lamport, Robert Shostak and Marshall Pease, “The Byzantine Generals Problem,” ACM Transactions on Programming Languages and Systems 4(3), 1982, pp. 382–401.",
+    "doi": "10.1145/357172.357176",
+    "catalogId": null,
+    "checkedUtc": "2026-12-31",
+    "note": "The generals: Poses the problem: a commander sends an order and every loyal lieutenant must obey the same order (IC1), and the commander’s order when the commander is loyal (IC2), with oral messages that arrive, name their sender, and whose absence is noticed (A1–A3). Three generals, one traitor: Section 2: with oral messages no solution works for three generals and one traitor, because Lieutenant 1 sees the same thing when Lieutenant 2 lies and when the commander lies; section 3: OM(m), which works with more than 3m generals (Theorem 1). Signed messages SM(m): Section 4, Algorithm SM(m): the commander signs; a lieutenant adds each new order to V, signs it and relays it to everyone not yet on it while fewer than m lieutenants have signed; it obeys choice(V). Theorem 2: this works for any number of traitors. Why enough rounds matter: Section 6: in SM(m) a processor waits until T0 + k(μ + τ) for any message with k signatures — so relaying runs until m lieutenants have signed, m + 1 rounds in all. Challenge: The games are OM(1) with three and with four generals, and SM(2) with and without its last round; the win condition is a broken IC1 or IC2."
+  },
+  {
+    "label": "Interactive consistency, first",
+    "citation": "Marshall Pease, Robert Shostak and Leslie Lamport, “Reaching Agreement in the Presence of Faults,” Journal of the ACM 27(2), 1980, pp. 228–234.",
+    "doi": "10.1145/322186.322188",
+    "catalogId": null,
+    "checkedUtc": "2026-12-31",
+    "note": "The generals: The earlier form of the problem, interactive consistency: solvable for, and only for, n ≥ 3m + 1 when faulty processors may lie, and for any n ≥ m when they cannot falsely relay — the gap signatures close. Three generals, one traitor: The rigorous proof, to which the 1982 paper refers, that agreement with lying processors needs more than 3m of them."
+  },
+  {
+    "label": "The impossibility, made easy",
+    "citation": "Michael J. Fischer, Nancy A. Lynch and Michael Merritt, “Easy Impossibility Proofs for Distributed Consensus Problems,” Distributed Computing 1(1), 1986, pp. 26–39.",
+    "doi": "10.1007/BF01843568",
+    "catalogId": null,
+    "checkedUtc": "2026-12-31",
+    "note": "Three generals, one traitor: Short proofs that Byzantine agreement — and approximate agreement, the firing squad and clock synchronization — has no solution with fewer than 3m + 1 processes, or with less than 2m + 1 connectivity, when m of them may lie."
+  },
+  {
+    "label": "Signed agreement, and its round bound",
+    "citation": "Danny Dolev and H. Raymond Strong, “Authenticated Algorithms for Byzantine Agreement,” SIAM Journal on Computing 12(4), 1983, pp. 656–666.",
+    "doi": "10.1137/0212045",
+    "catalogId": null,
+    "checkedUtc": "2026-12-31",
+    "note": "Signed messages SM(m): The decision this lab uses for choice(V) — the one order if exactly one was extracted, otherwise a default — and the observation that a processor needs to relay at most two distinct values, so signed agreement costs a polynomial number of messages. Why enough rounds matter: Theorem 2: Byzantine agreement cannot be reached within t or fewer phases against t faults, even with authentication — the general fact behind this one constructed schedule. Challenge: Why the cut-short exercise can be won and the full one cannot: within t or fewer rounds, some faulty behaviour always defeats agreement; t + 1 rounds suffice."
+  },
+  {
+    "label": "The signature",
+    "citation": "Simon Josefsson and Ilari Liusvaara, “Edwards-Curve Digital Signature Algorithm (EdDSA),” RFC 8032, January 2017.",
+    "doi": "10.17487/RFC8032",
+    "catalogId": null,
+    "checkedUtc": "2026-12-31",
+    "note": "Signed messages SM(m): Ed25519, the signature on every order here, with the test vectors the lab’s unit tests check, including the 1023-byte message."
+  },
+  {
+    "label": "Running it twice",
+    "citation": "Yehuda Lindell, Anna Lysyanskaya and Tal Rabin, “On the Composition of Authenticated Byzantine Agreement,” STOC 2002, pp. 514–523.",
+    "doi": "10.1145/509907.509982",
+    "catalogId": "EP2004-0181",
+    "checkedUtc": "2026-12-31",
+    "note": "Signed messages SM(m): What one run does not promise: authenticated Byzantine agreement cannot be run in parallel or concurrently, even twice, when a third or more of the parties are faulty, unless the runs carry unique session identifiers."
+  },
+  {
+    "label": "Broadcast without clocks",
+    "citation": "Gabriel Bracha, “Asynchronous Byzantine Agreement Protocols,” Information and Computation 75(2), 1987, pp. 130–143.",
+    "doi": "10.1016/0890-5401(87)90054-X",
+    "catalogId": null,
+    "checkedUtc": "2026-12-31",
+    "note": "Bracha broadcast: Figure 1, the broadcast primitive: INITIAL, ECHO when one initial or more than (n + t)/2 echoes or t + 1 readies arrive, READY on more than (n + t)/2 echoes or t + 1 readies, accept on 2t + 1 readies; Lemmas 1 to 4 prove it reliable for t < n/3."
+  },
+  {
+    "label": "Why asynchronous agreement needs more",
+    "citation": "Michael J. Fischer, Nancy A. Lynch and Michael S. Paterson, “Impossibility of Distributed Consensus with One Faulty Process,” Journal of the ACM 32(2), 1985, pp. 374–382.",
+    "doi": "10.1145/3149.214121",
+    "catalogId": null,
+    "checkedUtc": "2026-12-31",
+    "note": "Bracha broadcast: Why the exhibit stops at broadcast: every deterministic asynchronous consensus protocol can fail to terminate with even one faulty process."
+  },
+  {
+    "label": "A common coin",
+    "citation": "Christian Cachin, Klaus Kursawe and Victor Shoup, “Random Oracles in Constantinople: Practical Asynchronous Byzantine Agreement Using Cryptography,” Journal of Cryptology 18(3), 2005, pp. 219–246.",
+    "doi": "10.1007/s00145-005-0318-0",
+    "catalogId": "EP2000-0034",
+    "checkedUtc": "2026-12-31",
+    "note": "Bracha broadcast: The extension not built here: asynchronous Byzantine agreement that tolerates the maximum number of corrupted parties and runs in constant expected time, using threshold signatures and a cryptographic common coin."
+  }
+]

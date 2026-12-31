@@ -1,0 +1,8 @@
+[
+  {"id": "consensus-arena", "title": "Consensus Arena"},
+  {"id": "hostile-paths", "title": "Hostile Paths"},
+  {"id": "dkg-gate", "title": "DKG Gate"},
+  {"id": "threshold-decrypt", "title": "Threshold Decrypt"},
+  {"id": "frost-threshold", "title": "FROST Threshold"},
+  {"id": "pulse-chain", "title": "Pulse Chain"}
+]

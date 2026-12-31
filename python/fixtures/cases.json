@@ -1,0 +1,1962 @@
+{
+ "cases": [
+  {
+   "exercise": "oral-three",
+   "bytes": "ab",
+   "setup": {
+    "exercise": "oral-three",
+    "n": 3,
+    "m": 1,
+    "signed": false,
+    "rounds": 2,
+    "traitors": [
+     2
+    ],
+    "loyal": [
+     1
+    ],
+    "commanderLoyal": true,
+    "commanderOrder": "ATTACK"
+   },
+   "worked": {
+    "plan": [
+     {
+      "round": 1,
+      "from": 2,
+      "to": 1,
+      "value": "RETREAT"
+     }
+    ],
+    "decisions": [
+     {
+      "id": 1,
+      "loyal": true,
+      "order": "RETREAT"
+     },
+     {
+      "id": 2,
+      "loyal": false,
+      "order": null
+     }
+    ],
+    "won": true,
+    "dropped": 0,
+    "records": null,
+    "publicKeys": null
+   },
+   "control": {
+    "plan": [
+     {
+      "round": 1,
+      "from": 2,
+      "to": 1,
+      "value": "ATTACK"
+     }
+    ],
+    "decisions": [
+     {
+      "id": 1,
+      "loyal": true,
+      "order": "ATTACK"
+     },
+     {
+      "id": 2,
+      "loyal": false,
+      "order": null
+     }
+    ],
+    "won": false,
+    "dropped": 0,
+    "records": null,
+    "publicKeys": null
+   }
+  },
+  {
+   "exercise": "oral-three",
+   "bytes": "10",
+   "setup": {
+    "exercise": "oral-three",
+    "n": 3,
+    "m": 1,
+    "signed": false,
+    "rounds": 2,
+    "traitors": [
+     1
+    ],
+    "loyal": [
+     2
+    ],
+    "commanderLoyal": true,
+    "commanderOrder": "ATTACK"
+   },
+   "worked": {
+    "plan": [
+     {
+      "round": 1,
+      "from": 1,
+      "to": 2,
+      "value": "RETREAT"
+     }
+    ],
+    "decisions": [
+     {
+      "id": 1,
+      "loyal": false,
+      "order": null
+     },
+     {
+      "id": 2,
+      "loyal": true,
+      "order": "RETREAT"
+     }
+    ],
+    "won": true,
+    "dropped": 0,
+    "records": null,
+    "publicKeys": null
+   },
+   "control": {
+    "plan": [
+     {
+      "round": 1,
+      "from": 1,
+      "to": 2,
+      "value": "ATTACK"
+     }
+    ],
+    "decisions": [
+     {
+      "id": 1,
+      "loyal": false,
+      "order": null
+     },
+     {
+      "id": 2,
+      "loyal": true,
+      "order": "ATTACK"
+     }
+    ],
+    "won": false,
+    "dropped": 0,
+    "records": null,
+    "publicKeys": null
+   }
+  },
+  {
+   "exercise": "oral-four",
+   "bytes": "a4",
+   "setup": {
+    "exercise": "oral-four",
+    "n": 4,
+    "m": 1,
+    "signed": false,
+    "rounds": 2,
+    "traitors": [
+     3
+    ],
+    "loyal": [
+     1,
+     2
+    ],
+    "commanderLoyal": true,
+    "commanderOrder": "ATTACK"
+   },
+   "worked": {
+    "plan": [
+     {
+      "round": 1,
+      "from": 3,
+      "to": 1,
+      "value": "RETREAT"
+     },
+     {
+      "round": 1,
+      "from": 3,
+      "to": 2,
+      "value": "RETREAT"
+     }
+    ],
+    "decisions": [
+     {
+      "id": 1,
+      "loyal": true,
+      "order": "ATTACK"
+     },
+     {
+      "id": 2,
+      "loyal": true,
+      "order": "ATTACK"
+     },
+     {
+      "id": 3,
+      "loyal": false,
+      "order": null
+     }
+    ],
+    "won": false,
+    "dropped": 0,
+    "records": null,
+    "publicKeys": null
+   },
+   "control": {
+    "plan": [
+     {
+      "round": 1,
+      "from": 3,
+      "to": 1,
+      "value": "ATTACK"
+     },
+     {
+      "round": 1,
+      "from": 3,
+      "to": 2,
+      "value": "ATTACK"
+     }
+    ],
+    "decisions": [
+     {
+      "id": 1,
+      "loyal": true,
+      "order": "ATTACK"
+     },
+     {
+      "id": 2,
+      "loyal": true,
+      "order": "ATTACK"
+     },
+     {
+      "id": 3,
+      "loyal": false,
+      "order": null
+     }
+    ],
+    "won": false,
+    "dropped": 0,
+    "records": null,
+    "publicKeys": null
+   }
+  },
+  {
+   "exercise": "oral-four",
+   "bytes": "09",
+   "setup": {
+    "exercise": "oral-four",
+    "n": 4,
+    "m": 1,
+    "signed": false,
+    "rounds": 2,
+    "traitors": [
+     1
+    ],
+    "loyal": [
+     2,
+     3
+    ],
+    "commanderLoyal": true,
+    "commanderOrder": "ATTACK"
+   },
+   "worked": {
+    "plan": [
+     {
+      "round": 1,
+      "from": 1,
+      "to": 2,
+      "value": "RETREAT"
+     },
+     {
+      "round": 1,
+      "from": 1,
+      "to": 3,
+      "value": "RETREAT"
+     }
+    ],
+    "decisions": [
+     {
+      "id": 1,
+      "loyal": false,
+      "order": null
+     },
+     {
+      "id": 2,
+      "loyal": true,
+      "order": "ATTACK"
+     },
+     {
+      "id": 3,
+      "loyal": true,
+      "order": "ATTACK"
+     }
+    ],
+    "won": false,
+    "dropped": 0,
+    "records": null,
+    "publicKeys": null
+   },
+   "control": {
+    "plan": [
+     {
+      "round": 1,
+      "from": 1,
+      "to": 2,
+      "value": "ATTACK"
+     },
+     {
+      "round": 1,
+      "from": 1,
+      "to": 3,
+      "value": "ATTACK"
+     }
+    ],
+    "decisions": [
+     {
+      "id": 1,
+      "loyal": false,
+      "order": null
+     },
+     {
+      "id": 2,
+      "loyal": true,
+      "order": "ATTACK"
+     },
+     {
+      "id": 3,
+      "loyal": true,
+      "order": "ATTACK"
+     }
+    ],
+    "won": false,
+    "dropped": 0,
+    "records": null,
+    "publicKeys": null
+   }
+  },
+  {
+   "exercise": "signed-full",
+   "bytes": "b2cfec092643607d9ab7d4f10e2b4865829fbcd9f613304d6a87a4c1defb1835526f8ca9c6e3001d3a577491aecbe805223f5c7996b3d0ed0a2744617e9bb8d5f20f2c496683a0bddaf714314e6b88a5c2dffc193653708daac7e4011e3b587592afcce90623405d7a97b4d1ee0b2845627f9cb9d6f3102d4a6784a1bedbf815324f6c89a6c3e0fd1a3754718eabc8e5021f3c597693b0cdea0724415e7b98b5d2",
+   "setup": {
+    "exercise": "signed-full",
+    "n": 5,
+    "m": 2,
+    "signed": true,
+    "rounds": 3,
+    "traitors": [
+     0,
+     3
+    ],
+    "loyal": [
+     1,
+     2,
+     4
+    ],
+    "commanderLoyal": false,
+    "commanderOrder": null
+   },
+   "worked": {
+    "plan": [
+     {
+      "round": 1,
+      "from": 3,
+      "to": 1,
+      "value": "ATTACK",
+      "chain": [
+       0,
+       3
+      ]
+     }
+    ],
+    "decisions": [
+     {
+      "id": 1,
+      "loyal": true,
+      "order": "ATTACK"
+     },
+     {
+      "id": 2,
+      "loyal": true,
+      "order": "ATTACK"
+     },
+     {
+      "id": 3,
+      "loyal": false,
+      "order": null
+     },
+     {
+      "id": 4,
+      "loyal": true,
+      "order": "ATTACK"
+     }
+    ],
+    "won": false,
+    "dropped": 0,
+    "records": [
+     {
+      "round": 1,
+      "from": 3,
+      "to": 1,
+      "value": "ATTACK",
+      "chain": [
+       0,
+       3
+      ],
+      "sigs": [
+       "54075bd4b9db2125a9fbe38da505f59f883fc53e6164916dba0a9b0275e9994e70bc207ac70d7e4a67f0cc9748756fa1f2756de26b5e6de0f623ccc98b894d03",
+       "9d5a227bb1fa05b44608dd53a94f7c4fc3c9c5f8a5a2c0ee4680a06b6fb6c6e1eb8707e9c2e98a07f7c292fe58ebea0b85958e723aed51d8fe39ce904e89fc07"
+      ],
+      "fate": "accepted",
+      "sentBy": "traitor"
+     },
+     {
+      "round": 2,
+      "from": 1,
+      "to": 2,
+      "value": "ATTACK",
+      "chain": [
+       0,
+       3,
+       1
+      ],
+      "sigs": [
+       "54075bd4b9db2125a9fbe38da505f59f883fc53e6164916dba0a9b0275e9994e70bc207ac70d7e4a67f0cc9748756fa1f2756de26b5e6de0f623ccc98b894d03",
+       "9d5a227bb1fa05b44608dd53a94f7c4fc3c9c5f8a5a2c0ee4680a06b6fb6c6e1eb8707e9c2e98a07f7c292fe58ebea0b85958e723aed51d8fe39ce904e89fc07",
+       "3d488d6f58da0c8866400589127e8e97da42541041ccf79e9b43e5ccd88b7785cc38f8f123d50428e320e01f2d7431649ad12ddb5f8f71ae3d5638bdee7ce502"
+      ],
+      "fate": "accepted",
+      "sentBy": "loyal"
+     },
+     {
+      "round": 2,
+      "from": 1,
+      "to": 4,
+      "value": "ATTACK",
+      "chain": [
+       0,
+       3,
+       1
+      ],
+      "sigs": [
+       "54075bd4b9db2125a9fbe38da505f59f883fc53e6164916dba0a9b0275e9994e70bc207ac70d7e4a67f0cc9748756fa1f2756de26b5e6de0f623ccc98b894d03",
+       "9d5a227bb1fa05b44608dd53a94f7c4fc3c9c5f8a5a2c0ee4680a06b6fb6c6e1eb8707e9c2e98a07f7c292fe58ebea0b85958e723aed51d8fe39ce904e89fc07",
+       "3d488d6f58da0c8866400589127e8e97da42541041ccf79e9b43e5ccd88b7785cc38f8f123d50428e320e01f2d7431649ad12ddb5f8f71ae3d5638bdee7ce502"
+      ],
+      "fate": "accepted",
+      "sentBy": "loyal"
+     }
+    ],
+    "publicKeys": [
+     "571539b4bb8ee81d65e13493dcc2d782459b030f58d84083bc6d4a088694e61b",
+     "08561bf713fe3f38ac3eb25215beb72f966d2e25229836c854cee0d62373600d",
+     "acbcb2a73e3f07489c6987b6b414cf7c497dfebd8d177385316fcceb32467f12",
+     "9a65e51685a2dfdac037f47ca32a9da67409453cc5351b9ba233faab1745a4e8",
+     "eecd62034c3cdb2c17d14abd0f1574ad085dad055b62f6a38cd4fb6cdeaf875b"
+    ]
+   },
+   "control": {
+    "plan": [
+     {
+      "round": 0,
+      "from": 0,
+      "to": 1,
+      "value": "ATTACK",
+      "chain": [
+       0
+      ]
+     },
+     {
+      "round": 0,
+      "from": 0,
+      "to": 2,
+      "value": "RETREAT",
+      "chain": [
+       0
+      ]
+     },
+     {
+      "round": 0,
+      "from": 0,
+      "to": 4,
+      "value": "RETREAT",
+      "chain": [
+       0
+      ]
+     }
+    ],
+    "decisions": [
+     {
+      "id": 1,
+      "loyal": true,
+      "order": "RETREAT"
+     },
+     {
+      "id": 2,
+      "loyal": true,
+      "order": "RETREAT"
+     },
+     {
+      "id": 3,
+      "loyal": false,
+      "order": null
+     },
+     {
+      "id": 4,
+      "loyal": true,
+      "order": "RETREAT"
+     }
+    ],
+    "won": false,
+    "dropped": 0,
+    "records": [
+     {
+      "round": 0,
+      "from": 0,
+      "to": 1,
+      "value": "ATTACK",
+      "chain": [
+       0
+      ],
+      "sigs": [
+       "54075bd4b9db2125a9fbe38da505f59f883fc53e6164916dba0a9b0275e9994e70bc207ac70d7e4a67f0cc9748756fa1f2756de26b5e6de0f623ccc98b894d03"
+      ],
+      "fate": "accepted",
+      "sentBy": "traitor"
+     },
+     {
+      "round": 0,
+      "from": 0,
+      "to": 2,
+      "value": "RETREAT",
+      "chain": [
+       0
+      ],
+      "sigs": [
+       "36d791c92321981aa5dbc17c9fc2330056aad8dff7975e05a8b7666ad6b169e0b0e65d25c55ed970f255546f3b99d299b87441eacf6bad1e69bc492f66421a0b"
+      ],
+      "fate": "accepted",
+      "sentBy": "traitor"
+     },
+     {
+      "round": 0,
+      "from": 0,
+      "to": 4,
+      "value": "RETREAT",
+      "chain": [
+       0
+      ],
+      "sigs": [
+       "36d791c92321981aa5dbc17c9fc2330056aad8dff7975e05a8b7666ad6b169e0b0e65d25c55ed970f255546f3b99d299b87441eacf6bad1e69bc492f66421a0b"
+      ],
+      "fate": "accepted",
+      "sentBy": "traitor"
+     },
+     {
+      "round": 1,
+      "from": 1,
+      "to": 2,
+      "value": "ATTACK",
+      "chain": [
+       0,
+       1
+      ],
+      "sigs": [
+       "54075bd4b9db2125a9fbe38da505f59f883fc53e6164916dba0a9b0275e9994e70bc207ac70d7e4a67f0cc9748756fa1f2756de26b5e6de0f623ccc98b894d03",
+       "23ebfd37b21af3040c2f60f1ee6d921738c5064c35e63eff5891ba99cde356cc7ef4381f1a32230a94d02354c7a28dad137bd38d7b8261944b6de32727accc02"
+      ],
+      "fate": "accepted",
+      "sentBy": "loyal"
+     },
+     {
+      "round": 1,
+      "from": 1,
+      "to": 3,
+      "value": "ATTACK",
+      "chain": [
+       0,
+       1
+      ],
+      "sigs": [
+       "54075bd4b9db2125a9fbe38da505f59f883fc53e6164916dba0a9b0275e9994e70bc207ac70d7e4a67f0cc9748756fa1f2756de26b5e6de0f623ccc98b894d03",
+       "23ebfd37b21af3040c2f60f1ee6d921738c5064c35e63eff5891ba99cde356cc7ef4381f1a32230a94d02354c7a28dad137bd38d7b8261944b6de32727accc02"
+      ],
+      "fate": "at-traitor",
+      "sentBy": "loyal"
+     },
+     {
+      "round": 1,
+      "from": 1,
+      "to": 4,
+      "value": "ATTACK",
+      "chain": [
+       0,
+       1
+      ],
+      "sigs": [
+       "54075bd4b9db2125a9fbe38da505f59f883fc53e6164916dba0a9b0275e9994e70bc207ac70d7e4a67f0cc9748756fa1f2756de26b5e6de0f623ccc98b894d03",
+       "23ebfd37b21af3040c2f60f1ee6d921738c5064c35e63eff5891ba99cde356cc7ef4381f1a32230a94d02354c7a28dad137bd38d7b8261944b6de32727accc02"
+      ],
+      "fate": "accepted",
+      "sentBy": "loyal"
+     },
+     {
+      "round": 1,
+      "from": 2,
+      "to": 1,
+      "value": "RETREAT",
+      "chain": [
+       0,
+       2
+      ],
+      "sigs": [
+       "36d791c92321981aa5dbc17c9fc2330056aad8dff7975e05a8b7666ad6b169e0b0e65d25c55ed970f255546f3b99d299b87441eacf6bad1e69bc492f66421a0b",
+       "2fe641ab3cad7cfa0c281c808e9766910cbf17efffe135b7a783a9bf99b826e389e407557beb950c9a33873239a856ef3f401fac6218d76f86077fbbc6416d0e"
+      ],
+      "fate": "accepted",
+      "sentBy": "loyal"
+     },
+     {
+      "round": 1,
+      "from": 2,
+      "to": 3,
+      "value": "RETREAT",
+      "chain": [
+       0,
+       2
+      ],
+      "sigs": [
+       "36d791c92321981aa5dbc17c9fc2330056aad8dff7975e05a8b7666ad6b169e0b0e65d25c55ed970f255546f3b99d299b87441eacf6bad1e69bc492f66421a0b",
+       "2fe641ab3cad7cfa0c281c808e9766910cbf17efffe135b7a783a9bf99b826e389e407557beb950c9a33873239a856ef3f401fac6218d76f86077fbbc6416d0e"
+      ],
+      "fate": "at-traitor",
+      "sentBy": "loyal"
+     },
+     {
+      "round": 1,
+      "from": 2,
+      "to": 4,
+      "value": "RETREAT",
+      "chain": [
+       0,
+       2
+      ],
+      "sigs": [
+       "36d791c92321981aa5dbc17c9fc2330056aad8dff7975e05a8b7666ad6b169e0b0e65d25c55ed970f255546f3b99d299b87441eacf6bad1e69bc492f66421a0b",
+       "2fe641ab3cad7cfa0c281c808e9766910cbf17efffe135b7a783a9bf99b826e389e407557beb950c9a33873239a856ef3f401fac6218d76f86077fbbc6416d0e"
+      ],
+      "fate": "known",
+      "sentBy": "loyal"
+     },
+     {
+      "round": 1,
+      "from": 4,
+      "to": 1,
+      "value": "RETREAT",
+      "chain": [
+       0,
+       4
+      ],
+      "sigs": [
+       "36d791c92321981aa5dbc17c9fc2330056aad8dff7975e05a8b7666ad6b169e0b0e65d25c55ed970f255546f3b99d299b87441eacf6bad1e69bc492f66421a0b",
+       "3c14a1f7df8cae4c46ddbe2847e01776a8712dce73afe537370af6b7d3dee0f13aa10c329d83e3ec7093636525f0090721ad6f709c2d4f4d68a269ca6490a909"
+      ],
+      "fate": "known",
+      "sentBy": "loyal"
+     },
+     {
+      "round": 1,
+      "from": 4,
+      "to": 2,
+      "value": "RETREAT",
+      "chain": [
+       0,
+       4
+      ],
+      "sigs": [
+       "36d791c92321981aa5dbc17c9fc2330056aad8dff7975e05a8b7666ad6b169e0b0e65d25c55ed970f255546f3b99d299b87441eacf6bad1e69bc492f66421a0b",
+       "3c14a1f7df8cae4c46ddbe2847e01776a8712dce73afe537370af6b7d3dee0f13aa10c329d83e3ec7093636525f0090721ad6f709c2d4f4d68a269ca6490a909"
+      ],
+      "fate": "known",
+      "sentBy": "loyal"
+     },
+     {
+      "round": 1,
+      "from": 4,
+      "to": 3,
+      "value": "RETREAT",
+      "chain": [
+       0,
+       4
+      ],
+      "sigs": [
+       "36d791c92321981aa5dbc17c9fc2330056aad8dff7975e05a8b7666ad6b169e0b0e65d25c55ed970f255546f3b99d299b87441eacf6bad1e69bc492f66421a0b",
+       "3c14a1f7df8cae4c46ddbe2847e01776a8712dce73afe537370af6b7d3dee0f13aa10c329d83e3ec7093636525f0090721ad6f709c2d4f4d68a269ca6490a909"
+      ],
+      "fate": "at-traitor",
+      "sentBy": "loyal"
+     },
+     {
+      "round": 2,
+      "from": 2,
+      "to": 3,
+      "value": "ATTACK",
+      "chain": [
+       0,
+       1,
+       2
+      ],
+      "sigs": [
+       "54075bd4b9db2125a9fbe38da505f59f883fc53e6164916dba0a9b0275e9994e70bc207ac70d7e4a67f0cc9748756fa1f2756de26b5e6de0f623ccc98b894d03",
+       "23ebfd37b21af3040c2f60f1ee6d921738c5064c35e63eff5891ba99cde356cc7ef4381f1a32230a94d02354c7a28dad137bd38d7b8261944b6de32727accc02",
+       "a5f66cda5a576714bea678a568b2d7b6b1592490041acba887f7b3d7905c004130c2c99214bdafd0a6feef24639fb1e57e5eeb90f205bd50bb7f778d54c5ee0f"
+      ],
+      "fate": "at-traitor",
+      "sentBy": "loyal"
+     },
+     {
+      "round": 2,
+      "from": 2,
+      "to": 4,
+      "value": "ATTACK",
+      "chain": [
+       0,
+       1,
+       2
+      ],
+      "sigs": [
+       "54075bd4b9db2125a9fbe38da505f59f883fc53e6164916dba0a9b0275e9994e70bc207ac70d7e4a67f0cc9748756fa1f2756de26b5e6de0f623ccc98b894d03",
+       "23ebfd37b21af3040c2f60f1ee6d921738c5064c35e63eff5891ba99cde356cc7ef4381f1a32230a94d02354c7a28dad137bd38d7b8261944b6de32727accc02",
+       "a5f66cda5a576714bea678a568b2d7b6b1592490041acba887f7b3d7905c004130c2c99214bdafd0a6feef24639fb1e57e5eeb90f205bd50bb7f778d54c5ee0f"
+      ],
+      "fate": "known",
+      "sentBy": "loyal"
+     },
+     {
+      "round": 2,
+      "from": 4,
+      "to": 2,
+      "value": "ATTACK",
+      "chain": [
+       0,
+       1,
+       4
+      ],
+      "sigs": [
+       "54075bd4b9db2125a9fbe38da505f59f883fc53e6164916dba0a9b0275e9994e70bc207ac70d7e4a67f0cc9748756fa1f2756de26b5e6de0f623ccc98b894d03",
+       "23ebfd37b21af3040c2f60f1ee6d921738c5064c35e63eff5891ba99cde356cc7ef4381f1a32230a94d02354c7a28dad137bd38d7b8261944b6de32727accc02",
+       "771782272f5ac7fb5fd7d8cab9218ea9d934d5d5ba0b36704b3952cae46d84dec1712e58b2eda8931a7b2bb7836edb914d1381dec2686da30de77cfc1dd7de02"
+      ],
+      "fate": "known",
+      "sentBy": "loyal"
+     },
+     {
+      "round": 2,
+      "from": 4,
+      "to": 3,
+      "value": "ATTACK",
+      "chain": [
+       0,
+       1,
+       4
+      ],
+      "sigs": [
+       "54075bd4b9db2125a9fbe38da505f59f883fc53e6164916dba0a9b0275e9994e70bc207ac70d7e4a67f0cc9748756fa1f2756de26b5e6de0f623ccc98b894d03",
+       "23ebfd37b21af3040c2f60f1ee6d921738c5064c35e63eff5891ba99cde356cc7ef4381f1a32230a94d02354c7a28dad137bd38d7b8261944b6de32727accc02",
+       "771782272f5ac7fb5fd7d8cab9218ea9d934d5d5ba0b36704b3952cae46d84dec1712e58b2eda8931a7b2bb7836edb914d1381dec2686da30de77cfc1dd7de02"
+      ],
+      "fate": "at-traitor",
+      "sentBy": "loyal"
+     },
+     {
+      "round": 2,
+      "from": 1,
+      "to": 3,
+      "value": "RETREAT",
+      "chain": [
+       0,
+       2,
+       1
+      ],
+      "sigs": [
+       "36d791c92321981aa5dbc17c9fc2330056aad8dff7975e05a8b7666ad6b169e0b0e65d25c55ed970f255546f3b99d299b87441eacf6bad1e69bc492f66421a0b",
+       "2fe641ab3cad7cfa0c281c808e9766910cbf17efffe135b7a783a9bf99b826e389e407557beb950c9a33873239a856ef3f401fac6218d76f86077fbbc6416d0e",
+       "4a7f984057e577b511f0a904f176d1d2bb6295008ca2041537762822886379a8ca552713b429723e1674cabfdb8154e9ddc28b2c5e4a2671c88306e0fa26b60a"
+      ],
+      "fate": "at-traitor",
+      "sentBy": "loyal"
+     },
+     {
+      "round": 2,
+      "from": 1,
+      "to": 4,
+      "value": "RETREAT",
+      "chain": [
+       0,
+       2,
+       1
+      ],
+      "sigs": [
+       "36d791c92321981aa5dbc17c9fc2330056aad8dff7975e05a8b7666ad6b169e0b0e65d25c55ed970f255546f3b99d299b87441eacf6bad1e69bc492f66421a0b",
+       "2fe641ab3cad7cfa0c281c808e9766910cbf17efffe135b7a783a9bf99b826e389e407557beb950c9a33873239a856ef3f401fac6218d76f86077fbbc6416d0e",
+       "4a7f984057e577b511f0a904f176d1d2bb6295008ca2041537762822886379a8ca552713b429723e1674cabfdb8154e9ddc28b2c5e4a2671c88306e0fa26b60a"
+      ],
+      "fate": "known",
+      "sentBy": "loyal"
+     }
+    ],
+    "publicKeys": [
+     "571539b4bb8ee81d65e13493dcc2d782459b030f58d84083bc6d4a088694e61b",
+     "08561bf713fe3f38ac3eb25215beb72f966d2e25229836c854cee0d62373600d",
+     "acbcb2a73e3f07489c6987b6b414cf7c497dfebd8d177385316fcceb32467f12",
+     "9a65e51685a2dfdac037f47ca32a9da67409453cc5351b9ba233faab1745a4e8",
+     "eecd62034c3cdb2c17d14abd0f1574ad085dad055b62f6a38cd4fb6cdeaf875b"
+    ]
+   }
+  },
+  {
+   "exercise": "signed-full",
+   "bytes": "1734516e8ba8c5e2ff1c39567390adcae704213e5b7895b2cfec092643607d9ab7d4f10e2b4865829fbcd9f613304d6a87a4c1defb1835526f8ca9c6e3001d3a577491aecbe805223f5c7996b3d0ed0a2744617e9bb8d5f20f2c496683a0bddaf714314e6b88a5c2dffc193653708daac7e4011e3b587592afcce90623405d7a97b4d1ee0b2845627f9cb9d6f3102d4a6784a1bedbf815324f6c89a6c3e0fd1a37",
+   "setup": {
+    "exercise": "signed-full",
+    "n": 5,
+    "m": 2,
+    "signed": true,
+    "rounds": 3,
+    "traitors": [
+     0,
+     4
+    ],
+    "loyal": [
+     1,
+     2,
+     3
+    ],
+    "commanderLoyal": false,
+    "commanderOrder": null
+   },
+   "worked": {
+    "plan": [
+     {
+      "round": 1,
+      "from": 4,
+      "to": 1,
+      "value": "ATTACK",
+      "chain": [
+       0,
+       4
+      ]
+     }
+    ],
+    "decisions": [
+     {
+      "id": 1,
+      "loyal": true,
+      "order": "ATTACK"
+     },
+     {
+      "id": 2,
+      "loyal": true,
+      "order": "ATTACK"
+     },
+     {
+      "id": 3,
+      "loyal": true,
+      "order": "ATTACK"
+     },
+     {
+      "id": 4,
+      "loyal": false,
+      "order": null
+     }
+    ],
+    "won": false,
+    "dropped": 0,
+    "records": [
+     {
+      "round": 1,
+      "from": 4,
+      "to": 1,
+      "value": "ATTACK",
+      "chain": [
+       0,
+       4
+      ],
+      "sigs": [
+       "40b79087bd199d881e9eedf3207b8a679010ee43259eca861e34812bef1f9963a82bb3292954d633c939b39f2f3f26a6c780f657466a2094be13bec874daf608",
+       "e50581466ba56235d7558d69c6d90a53e25f08c4f18ab5fadceb7514f2bdda3901588327bb5e03c3d77fb6602d5e1886446ed01e2eea13063d6c6e7eab223e02"
+      ],
+      "fate": "accepted",
+      "sentBy": "traitor"
+     },
+     {
+      "round": 2,
+      "from": 1,
+      "to": 2,
+      "value": "ATTACK",
+      "chain": [
+       0,
+       4,
+       1
+      ],
+      "sigs": [
+       "40b79087bd199d881e9eedf3207b8a679010ee43259eca861e34812bef1f9963a82bb3292954d633c939b39f2f3f26a6c780f657466a2094be13bec874daf608",
+       "e50581466ba56235d7558d69c6d90a53e25f08c4f18ab5fadceb7514f2bdda3901588327bb5e03c3d77fb6602d5e1886446ed01e2eea13063d6c6e7eab223e02",
+       "d944f0826d9feedf3011691d7952616f6706e52293bab0f7d9dbb1a366fcf3e68fed0a3db2b5cde6f8529106afc45147f87275d28dcaf379753c09794b10f40d"
+      ],
+      "fate": "accepted",
+      "sentBy": "loyal"
+     },
+     {
+      "round": 2,
+      "from": 1,
+      "to": 3,
+      "value": "ATTACK",
+      "chain": [
+       0,
+       4,
+       1
+      ],
+      "sigs": [
+       "40b79087bd199d881e9eedf3207b8a679010ee43259eca861e34812bef1f9963a82bb3292954d633c939b39f2f3f26a6c780f657466a2094be13bec874daf608",
+       "e50581466ba56235d7558d69c6d90a53e25f08c4f18ab5fadceb7514f2bdda3901588327bb5e03c3d77fb6602d5e1886446ed01e2eea13063d6c6e7eab223e02",
+       "d944f0826d9feedf3011691d7952616f6706e52293bab0f7d9dbb1a366fcf3e68fed0a3db2b5cde6f8529106afc45147f87275d28dcaf379753c09794b10f40d"
+      ],
+      "fate": "accepted",
+      "sentBy": "loyal"
+     }
+    ],
+    "publicKeys": [
+     "358a094f3c385fbb1104f12d70d4406c6af1e0bac2ade098e25a343fbbe1e8ba",
+     "705c9f18f71deb67520bb2d93b0ccae7346727862ca328b60bca0be34f0d5455",
+     "2da2bdda504109e678b2907fd9ba237c40fa08c3a15c0385041f9d0a4e995160",
+     "85b149d46260b1571dc84adf8e6c80d5cba50de275cad060ece636149fd3c2ad",
+     "2262ebf8e882de7be1e4fa11ca67943b491a6fce81938dd1cb1976c55f357fdc"
+    ]
+   },
+   "control": {
+    "plan": [
+     {
+      "round": 0,
+      "from": 0,
+      "to": 1,
+      "value": "ATTACK",
+      "chain": [
+       0
+      ]
+     },
+     {
+      "round": 0,
+      "from": 0,
+      "to": 2,
+      "value": "RETREAT",
+      "chain": [
+       0
+      ]
+     },
+     {
+      "round": 0,
+      "from": 0,
+      "to": 3,
+      "value": "RETREAT",
+      "chain": [
+       0
+      ]
+     }
+    ],
+    "decisions": [
+     {
+      "id": 1,
+      "loyal": true,
+      "order": "RETREAT"
+     },
+     {
+      "id": 2,
+      "loyal": true,
+      "order": "RETREAT"
+     },
+     {
+      "id": 3,
+      "loyal": true,
+      "order": "RETREAT"
+     },
+     {
+      "id": 4,
+      "loyal": false,
+      "order": null
+     }
+    ],
+    "won": false,
+    "dropped": 0,
+    "records": [
+     {
+      "round": 0,
+      "from": 0,
+      "to": 1,
+      "value": "ATTACK",
+      "chain": [
+       0
+      ],
+      "sigs": [
+       "40b79087bd199d881e9eedf3207b8a679010ee43259eca861e34812bef1f9963a82bb3292954d633c939b39f2f3f26a6c780f657466a2094be13bec874daf608"
+      ],
+      "fate": "accepted",
+      "sentBy": "traitor"
+     },
+     {
+      "round": 0,
+      "from": 0,
+      "to": 2,
+      "value": "RETREAT",
+      "chain": [
+       0
+      ],
+      "sigs": [
+       "6cad11395e5b6f8b85c4f9c5f38f236168b4e7c9ce291471e55d163a34bd16d233864723dbf79b69cfe6e22aac74fe58c3d9e77921e84e507177d2d7ad818900"
+      ],
+      "fate": "accepted",
+      "sentBy": "traitor"
+     },
+     {
+      "round": 0,
+      "from": 0,
+      "to": 3,
+      "value": "RETREAT",
+      "chain": [
+       0
+      ],
+      "sigs": [
+       "6cad11395e5b6f8b85c4f9c5f38f236168b4e7c9ce291471e55d163a34bd16d233864723dbf79b69cfe6e22aac74fe58c3d9e77921e84e507177d2d7ad818900"
+      ],
+      "fate": "accepted",
+      "sentBy": "traitor"
+     },
+     {
+      "round": 1,
+      "from": 1,
+      "to": 2,
+      "value": "ATTACK",
+      "chain": [
+       0,
+       1
+      ],
+      "sigs": [
+       "40b79087bd199d881e9eedf3207b8a679010ee43259eca861e34812bef1f9963a82bb3292954d633c939b39f2f3f26a6c780f657466a2094be13bec874daf608",
+       "8ddcc8b1a63652204a3b40a2c69fe698beee1cb80478fd3cde79e70e66017f0b1552057dd0ca40c55e8060aec17135786cc86531b3d107637ce47356fd9b280e"
+      ],
+      "fate": "accepted",
+      "sentBy": "loyal"
+     },
+     {
+      "round": 1,
+      "from": 1,
+      "to": 3,
+      "value": "ATTACK",
+      "chain": [
+       0,
+       1
+      ],
+      "sigs": [
+       "40b79087bd199d881e9eedf3207b8a679010ee43259eca861e34812bef1f9963a82bb3292954d633c939b39f2f3f26a6c780f657466a2094be13bec874daf608",
+       "8ddcc8b1a63652204a3b40a2c69fe698beee1cb80478fd3cde79e70e66017f0b1552057dd0ca40c55e8060aec17135786cc86531b3d107637ce47356fd9b280e"
+      ],
+      "fate": "accepted",
+      "sentBy": "loyal"
+     },
+     {
+      "round": 1,
+      "from": 1,
+      "to": 4,
+      "value": "ATTACK",
+      "chain": [
+       0,
+       1
+      ],
+      "sigs": [
+       "40b79087bd199d881e9eedf3207b8a679010ee43259eca861e34812bef1f9963a82bb3292954d633c939b39f2f3f26a6c780f657466a2094be13bec874daf608",
+       "8ddcc8b1a63652204a3b40a2c69fe698beee1cb80478fd3cde79e70e66017f0b1552057dd0ca40c55e8060aec17135786cc86531b3d107637ce47356fd9b280e"
+      ],
+      "fate": "at-traitor",
+      "sentBy": "loyal"
+     },
+     {
+      "round": 1,
+      "from": 2,
+      "to": 1,
+      "value": "RETREAT",
+      "chain": [
+       0,
+       2
+      ],
+      "sigs": [
+       "6cad11395e5b6f8b85c4f9c5f38f236168b4e7c9ce291471e55d163a34bd16d233864723dbf79b69cfe6e22aac74fe58c3d9e77921e84e507177d2d7ad818900",
+       "3877a927dbdc6f78c01e4e959e0218f4f3985dbff59be7d1ea4aa59761797ee91b6ae59ba54b098fa8016db7120cf2feaf695575ec180afd42a8b1d551378906"
+      ],
+      "fate": "accepted",
+      "sentBy": "loyal"
+     },
+     {
+      "round": 1,
+      "from": 2,
+      "to": 3,
+      "value": "RETREAT",
+      "chain": [
+       0,
+       2
+      ],
+      "sigs": [
+       "6cad11395e5b6f8b85c4f9c5f38f236168b4e7c9ce291471e55d163a34bd16d233864723dbf79b69cfe6e22aac74fe58c3d9e77921e84e507177d2d7ad818900",
+       "3877a927dbdc6f78c01e4e959e0218f4f3985dbff59be7d1ea4aa59761797ee91b6ae59ba54b098fa8016db7120cf2feaf695575ec180afd42a8b1d551378906"
+      ],
+      "fate": "known",
+      "sentBy": "loyal"
+     },
+     {
+      "round": 1,
+      "from": 2,
+      "to": 4,
+      "value": "RETREAT",
+      "chain": [
+       0,
+       2
+      ],
+      "sigs": [
+       "6cad11395e5b6f8b85c4f9c5f38f236168b4e7c9ce291471e55d163a34bd16d233864723dbf79b69cfe6e22aac74fe58c3d9e77921e84e507177d2d7ad818900",
+       "3877a927dbdc6f78c01e4e959e0218f4f3985dbff59be7d1ea4aa59761797ee91b6ae59ba54b098fa8016db7120cf2feaf695575ec180afd42a8b1d551378906"
+      ],
+      "fate": "at-traitor",
+      "sentBy": "loyal"
+     },
+     {
+      "round": 1,
+      "from": 3,
+      "to": 1,
+      "value": "RETREAT",
+      "chain": [
+       0,
+       3
+      ],
+      "sigs": [
+       "6cad11395e5b6f8b85c4f9c5f38f236168b4e7c9ce291471e55d163a34bd16d233864723dbf79b69cfe6e22aac74fe58c3d9e77921e84e507177d2d7ad818900",
+       "bef43646ccb6cdbac7027ff5d24d1f4f07b52607606df284310de78cf899530dc4fbe610fe29bf1e704e8ea6c4c4fc90e1e5dd28802e5f66f26e02b8832e2405"
+      ],
+      "fate": "known",
+      "sentBy": "loyal"
+     },
+     {
+      "round": 1,
+      "from": 3,
+      "to": 2,
+      "value": "RETREAT",
+      "chain": [
+       0,
+       3
+      ],
+      "sigs": [
+       "6cad11395e5b6f8b85c4f9c5f38f236168b4e7c9ce291471e55d163a34bd16d233864723dbf79b69cfe6e22aac74fe58c3d9e77921e84e507177d2d7ad818900",
+       "bef43646ccb6cdbac7027ff5d24d1f4f07b52607606df284310de78cf899530dc4fbe610fe29bf1e704e8ea6c4c4fc90e1e5dd28802e5f66f26e02b8832e2405"
+      ],
+      "fate": "known",
+      "sentBy": "loyal"
+     },
+     {
+      "round": 1,
+      "from": 3,
+      "to": 4,
+      "value": "RETREAT",
+      "chain": [
+       0,
+       3
+      ],
+      "sigs": [
+       "6cad11395e5b6f8b85c4f9c5f38f236168b4e7c9ce291471e55d163a34bd16d233864723dbf79b69cfe6e22aac74fe58c3d9e77921e84e507177d2d7ad818900",
+       "bef43646ccb6cdbac7027ff5d24d1f4f07b52607606df284310de78cf899530dc4fbe610fe29bf1e704e8ea6c4c4fc90e1e5dd28802e5f66f26e02b8832e2405"
+      ],
+      "fate": "at-traitor",
+      "sentBy": "loyal"
+     },
+     {
+      "round": 2,
+      "from": 2,
+      "to": 3,
+      "value": "ATTACK",
+      "chain": [
+       0,
+       1,
+       2
+      ],
+      "sigs": [
+       "40b79087bd199d881e9eedf3207b8a679010ee43259eca861e34812bef1f9963a82bb3292954d633c939b39f2f3f26a6c780f657466a2094be13bec874daf608",
+       "8ddcc8b1a63652204a3b40a2c69fe698beee1cb80478fd3cde79e70e66017f0b1552057dd0ca40c55e8060aec17135786cc86531b3d107637ce47356fd9b280e",
+       "dad2d663fd72a558ea5dfcb0d95a3809ab9db1559d4ce1c148948ecd716fb81c18be4b137adec6f54143933335b4c13125e01e178d96ab3ba1c4dc7adb0c4305"
+      ],
+      "fate": "known",
+      "sentBy": "loyal"
+     },
+     {
+      "round": 2,
+      "from": 2,
+      "to": 4,
+      "value": "ATTACK",
+      "chain": [
+       0,
+       1,
+       2
+      ],
+      "sigs": [
+       "40b79087bd199d881e9eedf3207b8a679010ee43259eca861e34812bef1f9963a82bb3292954d633c939b39f2f3f26a6c780f657466a2094be13bec874daf608",
+       "8ddcc8b1a63652204a3b40a2c69fe698beee1cb80478fd3cde79e70e66017f0b1552057dd0ca40c55e8060aec17135786cc86531b3d107637ce47356fd9b280e",
+       "dad2d663fd72a558ea5dfcb0d95a3809ab9db1559d4ce1c148948ecd716fb81c18be4b137adec6f54143933335b4c13125e01e178d96ab3ba1c4dc7adb0c4305"
+      ],
+      "fate": "at-traitor",
+      "sentBy": "loyal"
+     },
+     {
+      "round": 2,
+      "from": 3,
+      "to": 2,
+      "value": "ATTACK",
+      "chain": [
+       0,
+       1,
+       3
+      ],
+      "sigs": [
+       "40b79087bd199d881e9eedf3207b8a679010ee43259eca861e34812bef1f9963a82bb3292954d633c939b39f2f3f26a6c780f657466a2094be13bec874daf608",
+       "8ddcc8b1a63652204a3b40a2c69fe698beee1cb80478fd3cde79e70e66017f0b1552057dd0ca40c55e8060aec17135786cc86531b3d107637ce47356fd9b280e",
+       "b1d686ec3f5e42eb4b2267f8ba7c40d7b40aa3b4c46a625d20485ac61251bfdaa5c3d404082ef233d3b84393070629e48f066f271dd16caed811c00db6d06f0e"
+      ],
+      "fate": "known",
+      "sentBy": "loyal"
+     },
+     {
+      "round": 2,
+      "from": 3,
+      "to": 4,
+      "value": "ATTACK",
+      "chain": [
+       0,
+       1,
+       3
+      ],
+      "sigs": [
+       "40b79087bd199d881e9eedf3207b8a679010ee43259eca861e34812bef1f9963a82bb3292954d633c939b39f2f3f26a6c780f657466a2094be13bec874daf608",
+       "8ddcc8b1a63652204a3b40a2c69fe698beee1cb80478fd3cde79e70e66017f0b1552057dd0ca40c55e8060aec17135786cc86531b3d107637ce47356fd9b280e",
+       "b1d686ec3f5e42eb4b2267f8ba7c40d7b40aa3b4c46a625d20485ac61251bfdaa5c3d404082ef233d3b84393070629e48f066f271dd16caed811c00db6d06f0e"
+      ],
+      "fate": "at-traitor",
+      "sentBy": "loyal"
+     },
+     {
+      "round": 2,
+      "from": 1,
+      "to": 3,
+      "value": "RETREAT",
+      "chain": [
+       0,
+       2,
+       1
+      ],
+      "sigs": [
+       "6cad11395e5b6f8b85c4f9c5f38f236168b4e7c9ce291471e55d163a34bd16d233864723dbf79b69cfe6e22aac74fe58c3d9e77921e84e507177d2d7ad818900",
+       "3877a927dbdc6f78c01e4e959e0218f4f3985dbff59be7d1ea4aa59761797ee91b6ae59ba54b098fa8016db7120cf2feaf695575ec180afd42a8b1d551378906",
+       "c0f61bdc72ff943ee2bc340c1bc5893d3e677b4e84c456ff9b1efad92922d756453a33e2e630019ccea1708ff0362965839c9bab273cf5902ab2e7eafad8750e"
+      ],
+      "fate": "known",
+      "sentBy": "loyal"
+     },
+     {
+      "round": 2,
+      "from": 1,
+      "to": 4,
+      "value": "RETREAT",
+      "chain": [
+       0,
+       2,
+       1
+      ],
+      "sigs": [
+       "6cad11395e5b6f8b85c4f9c5f38f236168b4e7c9ce291471e55d163a34bd16d233864723dbf79b69cfe6e22aac74fe58c3d9e77921e84e507177d2d7ad818900",
+       "3877a927dbdc6f78c01e4e959e0218f4f3985dbff59be7d1ea4aa59761797ee91b6ae59ba54b098fa8016db7120cf2feaf695575ec180afd42a8b1d551378906",
+       "c0f61bdc72ff943ee2bc340c1bc5893d3e677b4e84c456ff9b1efad92922d756453a33e2e630019ccea1708ff0362965839c9bab273cf5902ab2e7eafad8750e"
+      ],
+      "fate": "at-traitor",
+      "sentBy": "loyal"
+     }
+    ],
+    "publicKeys": [
+     "358a094f3c385fbb1104f12d70d4406c6af1e0bac2ade098e25a343fbbe1e8ba",
+     "705c9f18f71deb67520bb2d93b0ccae7346727862ca328b60bca0be34f0d5455",
+     "2da2bdda504109e678b2907fd9ba237c40fa08c3a15c0385041f9d0a4e995160",
+     "85b149d46260b1571dc84adf8e6c80d5cba50de275cad060ece636149fd3c2ad",
+     "2262ebf8e882de7be1e4fa11ca67943b491a6fce81938dd1cb1976c55f357fdc"
+    ]
+   }
+  },
+  {
+   "exercise": "signed-short",
+   "bytes": "b9d6f3102d4a6784a1bedbf815324f6c89a6c3e0fd1a3754718eabc8e5021f3c597693b0cdea0724415e7b98b5d2ef0c294663809dbad7f4112e4b6885a2bfdcf91633506d8aa7c4e1fe1b3855728facc9e603203d5a7794b1ceeb0825425f7c99b6d3f00d2a4764819ebbd8f5122f4c6986a3c0ddfa1734516e8ba8c5e2ff1c39567390adcae704213e5b7895b2cfec092643607d9ab7d4f10e2b4865829fbcd9",
+   "setup": {
+    "exercise": "signed-short",
+    "n": 5,
+    "m": 2,
+    "signed": true,
+    "rounds": 2,
+    "traitors": [
+     0,
+     2
+    ],
+    "loyal": [
+     1,
+     3,
+     4
+    ],
+    "commanderLoyal": false,
+    "commanderOrder": null
+   },
+   "worked": {
+    "plan": [
+     {
+      "round": 1,
+      "from": 2,
+      "to": 1,
+      "value": "ATTACK",
+      "chain": [
+       0,
+       2
+      ]
+     }
+    ],
+    "decisions": [
+     {
+      "id": 1,
+      "loyal": true,
+      "order": "ATTACK"
+     },
+     {
+      "id": 2,
+      "loyal": false,
+      "order": null
+     },
+     {
+      "id": 3,
+      "loyal": true,
+      "order": "RETREAT"
+     },
+     {
+      "id": 4,
+      "loyal": true,
+      "order": "RETREAT"
+     }
+    ],
+    "won": true,
+    "dropped": 0,
+    "records": [
+     {
+      "round": 1,
+      "from": 2,
+      "to": 1,
+      "value": "ATTACK",
+      "chain": [
+       0,
+       2
+      ],
+      "sigs": [
+       "0bbde7d9595e05e99d1208f8850fcc34fa1ceb65158bdd07ebb6c15aa315fb0cf3f8d4981c4e33b3755dd6b763fcfe268e1788cb01e0caf83bb651318dcf1003",
+       "33939b146a0469298f3985ccd373fec6ad99037877fd9606b426c8b4cfb01be45def7d594cc49f0100fb2f8ab885612c63302ce5092e70b3de885476c2399c05"
+      ],
+      "fate": "accepted",
+      "sentBy": "traitor"
+     }
+    ],
+    "publicKeys": [
+     "07b5dee41b437eab3bb1cf404a688d0ad66cb08cc29d48d88c3be237fec76043",
+     "72f94fcbc4f7b5a87190e4a98b2c8cc7e9149d067d435e853ec93e331f2061c5",
+     "38d1470fe148eefa9a3155f0ea62dda0ca4bd54e87b140b1da5f419f9b345527",
+     "1df4e243017dc8be5f490c33b29415f994e489dcdcf6cb95092fb13ee28a1207",
+     "4d484187e98a15728b4a8cc2ef48b2c3f1e039256e5110a63f2655487b289b0f"
+    ]
+   },
+   "control": {
+    "plan": [
+     {
+      "round": 0,
+      "from": 0,
+      "to": 1,
+      "value": "ATTACK",
+      "chain": [
+       0
+      ]
+     },
+     {
+      "round": 0,
+      "from": 0,
+      "to": 3,
+      "value": "RETREAT",
+      "chain": [
+       0
+      ]
+     },
+     {
+      "round": 0,
+      "from": 0,
+      "to": 4,
+      "value": "RETREAT",
+      "chain": [
+       0
+      ]
+     }
+    ],
+    "decisions": [
+     {
+      "id": 1,
+      "loyal": true,
+      "order": "RETREAT"
+     },
+     {
+      "id": 2,
+      "loyal": false,
+      "order": null
+     },
+     {
+      "id": 3,
+      "loyal": true,
+      "order": "RETREAT"
+     },
+     {
+      "id": 4,
+      "loyal": true,
+      "order": "RETREAT"
+     }
+    ],
+    "won": false,
+    "dropped": 0,
+    "records": [
+     {
+      "round": 0,
+      "from": 0,
+      "to": 1,
+      "value": "ATTACK",
+      "chain": [
+       0
+      ],
+      "sigs": [
+       "0bbde7d9595e05e99d1208f8850fcc34fa1ceb65158bdd07ebb6c15aa315fb0cf3f8d4981c4e33b3755dd6b763fcfe268e1788cb01e0caf83bb651318dcf1003"
+      ],
+      "fate": "accepted",
+      "sentBy": "traitor"
+     },
+     {
+      "round": 0,
+      "from": 0,
+      "to": 3,
+      "value": "RETREAT",
+      "chain": [
+       0
+      ],
+      "sigs": [
+       "bc3434cd84b187710fef74110c1f979f7773f462e957d2c04e6238d54d74f4f14c7cdc1eecf1d1f863fa1bd7cfddca9d003b4b99df7e0944a96b03f8305b740e"
+      ],
+      "fate": "accepted",
+      "sentBy": "traitor"
+     },
+     {
+      "round": 0,
+      "from": 0,
+      "to": 4,
+      "value": "RETREAT",
+      "chain": [
+       0
+      ],
+      "sigs": [
+       "bc3434cd84b187710fef74110c1f979f7773f462e957d2c04e6238d54d74f4f14c7cdc1eecf1d1f863fa1bd7cfddca9d003b4b99df7e0944a96b03f8305b740e"
+      ],
+      "fate": "accepted",
+      "sentBy": "traitor"
+     },
+     {
+      "round": 1,
+      "from": 1,
+      "to": 2,
+      "value": "ATTACK",
+      "chain": [
+       0,
+       1
+      ],
+      "sigs": [
+       "0bbde7d9595e05e99d1208f8850fcc34fa1ceb65158bdd07ebb6c15aa315fb0cf3f8d4981c4e33b3755dd6b763fcfe268e1788cb01e0caf83bb651318dcf1003",
+       "940d81a92c8e4ea2f4fa449eb32badaf861db296645cb118a0c8d4941c1696337005b7f4ac1ecaf7158710b115888ef88bc4a97953846ea0cc422413874e9300"
+      ],
+      "fate": "at-traitor",
+      "sentBy": "loyal"
+     },
+     {
+      "round": 1,
+      "from": 1,
+      "to": 3,
+      "value": "ATTACK",
+      "chain": [
+       0,
+       1
+      ],
+      "sigs": [
+       "0bbde7d9595e05e99d1208f8850fcc34fa1ceb65158bdd07ebb6c15aa315fb0cf3f8d4981c4e33b3755dd6b763fcfe268e1788cb01e0caf83bb651318dcf1003",
+       "940d81a92c8e4ea2f4fa449eb32badaf861db296645cb118a0c8d4941c1696337005b7f4ac1ecaf7158710b115888ef88bc4a97953846ea0cc422413874e9300"
+      ],
+      "fate": "accepted",
+      "sentBy": "loyal"
+     },
+     {
+      "round": 1,
+      "from": 1,
+      "to": 4,
+      "value": "ATTACK",
+      "chain": [
+       0,
+       1
+      ],
+      "sigs": [
+       "0bbde7d9595e05e99d1208f8850fcc34fa1ceb65158bdd07ebb6c15aa315fb0cf3f8d4981c4e33b3755dd6b763fcfe268e1788cb01e0caf83bb651318dcf1003",
+       "940d81a92c8e4ea2f4fa449eb32badaf861db296645cb118a0c8d4941c1696337005b7f4ac1ecaf7158710b115888ef88bc4a97953846ea0cc422413874e9300"
+      ],
+      "fate": "accepted",
+      "sentBy": "loyal"
+     },
+     {
+      "round": 1,
+      "from": 3,
+      "to": 1,
+      "value": "RETREAT",
+      "chain": [
+       0,
+       3
+      ],
+      "sigs": [
+       "bc3434cd84b187710fef74110c1f979f7773f462e957d2c04e6238d54d74f4f14c7cdc1eecf1d1f863fa1bd7cfddca9d003b4b99df7e0944a96b03f8305b740e",
+       "cfb3467682d658bca6722f3bd19c288cdb2d82707995aba3d822e58e70b2cb3ef685d1d300da2007fc70baf0995cd34fb581a4e64ac9297f9dc49223b3ed610d"
+      ],
+      "fate": "accepted",
+      "sentBy": "loyal"
+     },
+     {
+      "round": 1,
+      "from": 3,
+      "to": 2,
+      "value": "RETREAT",
+      "chain": [
+       0,
+       3
+      ],
+      "sigs": [
+       "bc3434cd84b187710fef74110c1f979f7773f462e957d2c04e6238d54d74f4f14c7cdc1eecf1d1f863fa1bd7cfddca9d003b4b99df7e0944a96b03f8305b740e",
+       "cfb3467682d658bca6722f3bd19c288cdb2d82707995aba3d822e58e70b2cb3ef685d1d300da2007fc70baf0995cd34fb581a4e64ac9297f9dc49223b3ed610d"
+      ],
+      "fate": "at-traitor",
+      "sentBy": "loyal"
+     },
+     {
+      "round": 1,
+      "from": 3,
+      "to": 4,
+      "value": "RETREAT",
+      "chain": [
+       0,
+       3
+      ],
+      "sigs": [
+       "bc3434cd84b187710fef74110c1f979f7773f462e957d2c04e6238d54d74f4f14c7cdc1eecf1d1f863fa1bd7cfddca9d003b4b99df7e0944a96b03f8305b740e",
+       "cfb3467682d658bca6722f3bd19c288cdb2d82707995aba3d822e58e70b2cb3ef685d1d300da2007fc70baf0995cd34fb581a4e64ac9297f9dc49223b3ed610d"
+      ],
+      "fate": "known",
+      "sentBy": "loyal"
+     },
+     {
+      "round": 1,
+      "from": 4,
+      "to": 1,
+      "value": "RETREAT",
+      "chain": [
+       0,
+       4
+      ],
+      "sigs": [
+       "bc3434cd84b187710fef74110c1f979f7773f462e957d2c04e6238d54d74f4f14c7cdc1eecf1d1f863fa1bd7cfddca9d003b4b99df7e0944a96b03f8305b740e",
+       "6f51aab79507359108ed19f73507f8f01b98c163309c2f8707dfb85edc4373601fb0f775c275e4b42fbdf33584f7f49c2a2535f7c061080a4397554aa723a002"
+      ],
+      "fate": "known",
+      "sentBy": "loyal"
+     },
+     {
+      "round": 1,
+      "from": 4,
+      "to": 2,
+      "value": "RETREAT",
+      "chain": [
+       0,
+       4
+      ],
+      "sigs": [
+       "bc3434cd84b187710fef74110c1f979f7773f462e957d2c04e6238d54d74f4f14c7cdc1eecf1d1f863fa1bd7cfddca9d003b4b99df7e0944a96b03f8305b740e",
+       "6f51aab79507359108ed19f73507f8f01b98c163309c2f8707dfb85edc4373601fb0f775c275e4b42fbdf33584f7f49c2a2535f7c061080a4397554aa723a002"
+      ],
+      "fate": "at-traitor",
+      "sentBy": "loyal"
+     },
+     {
+      "round": 1,
+      "from": 4,
+      "to": 3,
+      "value": "RETREAT",
+      "chain": [
+       0,
+       4
+      ],
+      "sigs": [
+       "bc3434cd84b187710fef74110c1f979f7773f462e957d2c04e6238d54d74f4f14c7cdc1eecf1d1f863fa1bd7cfddca9d003b4b99df7e0944a96b03f8305b740e",
+       "6f51aab79507359108ed19f73507f8f01b98c163309c2f8707dfb85edc4373601fb0f775c275e4b42fbdf33584f7f49c2a2535f7c061080a4397554aa723a002"
+      ],
+      "fate": "known",
+      "sentBy": "loyal"
+     }
+    ],
+    "publicKeys": [
+     "07b5dee41b437eab3bb1cf404a688d0ad66cb08cc29d48d88c3be237fec76043",
+     "72f94fcbc4f7b5a87190e4a98b2c8cc7e9149d067d435e853ec93e331f2061c5",
+     "38d1470fe148eefa9a3155f0ea62dda0ca4bd54e87b140b1da5f419f9b345527",
+     "1df4e243017dc8be5f490c33b29415f994e489dcdcf6cb95092fb13ee28a1207",
+     "4d484187e98a15728b4a8cc2ef48b2c3f1e039256e5110a63f2655487b289b0f"
+    ]
+   }
+  },
+  {
+   "exercise": "signed-short",
+   "bytes": "1e3b587592afcce90623405d7a97b4d1ee0b2845627f9cb9d6f3102d4a6784a1bedbf815324f6c89a6c3e0fd1a3754718eabc8e5021f3c597693b0cdea0724415e7b98b5d2ef0c294663809dbad7f4112e4b6885a2bfdcf91633506d8aa7c4e1fe1b3855728facc9e603203d5a7794b1ceeb0825425f7c99b6d3f00d2a4764819ebbd8f5122f4c6986a3c0ddfa1734516e8ba8c5e2ff1c39567390adcae704213e",
+   "setup": {
+    "exercise": "signed-short",
+    "n": 5,
+    "m": 2,
+    "signed": true,
+    "rounds": 2,
+    "traitors": [
+     0,
+     3
+    ],
+    "loyal": [
+     1,
+     2,
+     4
+    ],
+    "commanderLoyal": false,
+    "commanderOrder": null
+   },
+   "worked": {
+    "plan": [
+     {
+      "round": 1,
+      "from": 3,
+      "to": 1,
+      "value": "ATTACK",
+      "chain": [
+       0,
+       3
+      ]
+     }
+    ],
+    "decisions": [
+     {
+      "id": 1,
+      "loyal": true,
+      "order": "ATTACK"
+     },
+     {
+      "id": 2,
+      "loyal": true,
+      "order": "RETREAT"
+     },
+     {
+      "id": 3,
+      "loyal": false,
+      "order": null
+     },
+     {
+      "id": 4,
+      "loyal": true,
+      "order": "RETREAT"
+     }
+    ],
+    "won": true,
+    "dropped": 0,
+    "records": [
+     {
+      "round": 1,
+      "from": 3,
+      "to": 1,
+      "value": "ATTACK",
+      "chain": [
+       0,
+       3
+      ],
+      "sigs": [
+       "f9312413f54c495ac4800bfd1c700aa60213443a3f523ddd7a68182a802a0221c5f861a2a5df9347fe244d501e6fbdbc4bb687cc2db397d232cd39e2b7418b00",
+       "3b59cae32be5c7512061dee390c809d13c7c178411bc75bcd273cf2ee9da3570a0e15862569b161ca2071c72c92b3ade70ad256cb8c71389093c40920a342203"
+      ],
+      "fate": "accepted",
+      "sentBy": "traitor"
+     }
+    ],
+    "publicKeys": [
+     "eb5008ba81a86c58e04074b69972d1a2db0639c327ed0ea2fa26a5f5f7ea760b",
+     "d9e1b66befb0b18e79728d1240475d6ca2f7722c390cff10968ab2de4b38480c",
+     "ed230a99bfecd2b8c2b2b509201763901d74e6f7e9652a93495b91dafb7aaf27",
+     "a7321deaba164d400694430951a2f066a58ffbf0a5aeb9d6ea39e55376bb5a0e",
+     "c37525fec21c0eb9a2996ff99c4321d69c11946f3c48b86c69d2ef49587b9d1b"
+    ]
+   },
+   "control": {
+    "plan": [
+     {
+      "round": 0,
+      "from": 0,
+      "to": 1,
+      "value": "ATTACK",
+      "chain": [
+       0
+      ]
+     },
+     {
+      "round": 0,
+      "from": 0,
+      "to": 2,
+      "value": "RETREAT",
+      "chain": [
+       0
+      ]
+     },
+     {
+      "round": 0,
+      "from": 0,
+      "to": 4,
+      "value": "RETREAT",
+      "chain": [
+       0
+      ]
+     }
+    ],
+    "decisions": [
+     {
+      "id": 1,
+      "loyal": true,
+      "order": "RETREAT"
+     },
+     {
+      "id": 2,
+      "loyal": true,
+      "order": "RETREAT"
+     },
+     {
+      "id": 3,
+      "loyal": false,
+      "order": null
+     },
+     {
+      "id": 4,
+      "loyal": true,
+      "order": "RETREAT"
+     }
+    ],
+    "won": false,
+    "dropped": 0,
+    "records": [
+     {
+      "round": 0,
+      "from": 0,
+      "to": 1,
+      "value": "ATTACK",
+      "chain": [
+       0
+      ],
+      "sigs": [
+       "f9312413f54c495ac4800bfd1c700aa60213443a3f523ddd7a68182a802a0221c5f861a2a5df9347fe244d501e6fbdbc4bb687cc2db397d232cd39e2b7418b00"
+      ],
+      "fate": "accepted",
+      "sentBy": "traitor"
+     },
+     {
+      "round": 0,
+      "from": 0,
+      "to": 2,
+      "value": "RETREAT",
+      "chain": [
+       0
+      ],
+      "sigs": [
+       "c4513c1c22fa1b7201920a1aa22f931af7e9058f790dbcce5bec94bc70efbafa08eb6b0123509724d183c47afce394ef8d25ce351bad4dafd87e9819c3d19804"
+      ],
+      "fate": "accepted",
+      "sentBy": "traitor"
+     },
+     {
+      "round": 0,
+      "from": 0,
+      "to": 4,
+      "value": "RETREAT",
+      "chain": [
+       0
+      ],
+      "sigs": [
+       "c4513c1c22fa1b7201920a1aa22f931af7e9058f790dbcce5bec94bc70efbafa08eb6b0123509724d183c47afce394ef8d25ce351bad4dafd87e9819c3d19804"
+      ],
+      "fate": "accepted",
+      "sentBy": "traitor"
+     },
+     {
+      "round": 1,
+      "from": 1,
+      "to": 2,
+      "value": "ATTACK",
+      "chain": [
+       0,
+       1
+      ],
+      "sigs": [
+       "f9312413f54c495ac4800bfd1c700aa60213443a3f523ddd7a68182a802a0221c5f861a2a5df9347fe244d501e6fbdbc4bb687cc2db397d232cd39e2b7418b00",
+       "04ba85619363ed54f06374b34ad3e4821f1365066ec324a0ad6a9ae52563b05cf42488e24d547914f8878703a7dcccf98224d6b7f445881ae5b7a93638bbad07"
+      ],
+      "fate": "accepted",
+      "sentBy": "loyal"
+     },
+     {
+      "round": 1,
+      "from": 1,
+      "to": 3,
+      "value": "ATTACK",
+      "chain": [
+       0,
+       1
+      ],
+      "sigs": [
+       "f9312413f54c495ac4800bfd1c700aa60213443a3f523ddd7a68182a802a0221c5f861a2a5df9347fe244d501e6fbdbc4bb687cc2db397d232cd39e2b7418b00",
+       "04ba85619363ed54f06374b34ad3e4821f1365066ec324a0ad6a9ae52563b05cf42488e24d547914f8878703a7dcccf98224d6b7f445881ae5b7a93638bbad07"
+      ],
+      "fate": "at-traitor",
+      "sentBy": "loyal"
+     },
+     {
+      "round": 1,
+      "from": 1,
+      "to": 4,
+      "value": "ATTACK",
+      "chain": [
+       0,
+       1
+      ],
+      "sigs": [
+       "f9312413f54c495ac4800bfd1c700aa60213443a3f523ddd7a68182a802a0221c5f861a2a5df9347fe244d501e6fbdbc4bb687cc2db397d232cd39e2b7418b00",
+       "04ba85619363ed54f06374b34ad3e4821f1365066ec324a0ad6a9ae52563b05cf42488e24d547914f8878703a7dcccf98224d6b7f445881ae5b7a93638bbad07"
+      ],
+      "fate": "accepted",
+      "sentBy": "loyal"
+     },
+     {
+      "round": 1,
+      "from": 2,
+      "to": 1,
+      "value": "RETREAT",
+      "chain": [
+       0,
+       2
+      ],
+      "sigs": [
+       "c4513c1c22fa1b7201920a1aa22f931af7e9058f790dbcce5bec94bc70efbafa08eb6b0123509724d183c47afce394ef8d25ce351bad4dafd87e9819c3d19804",
+       "50e88c8fb5e3ddc1e1496624cab9f03bee32e6232d7d47c79e7a7daa8e85efebe30013919f537f74fa666f89e41dac2e6c229750b50fff6cee1e543d0d874509"
+      ],
+      "fate": "accepted",
+      "sentBy": "loyal"
+     },
+     {
+      "round": 1,
+      "from": 2,
+      "to": 3,
+      "value": "RETREAT",
+      "chain": [
+       0,
+       2
+      ],
+      "sigs": [
+       "c4513c1c22fa1b7201920a1aa22f931af7e9058f790dbcce5bec94bc70efbafa08eb6b0123509724d183c47afce394ef8d25ce351bad4dafd87e9819c3d19804",
+       "50e88c8fb5e3ddc1e1496624cab9f03bee32e6232d7d47c79e7a7daa8e85efebe30013919f537f74fa666f89e41dac2e6c229750b50fff6cee1e543d0d874509"
+      ],
+      "fate": "at-traitor",
+      "sentBy": "loyal"
+     },
+     {
+      "round": 1,
+      "from": 2,
+      "to": 4,
+      "value": "RETREAT",
+      "chain": [
+       0,
+       2
+      ],
+      "sigs": [
+       "c4513c1c22fa1b7201920a1aa22f931af7e9058f790dbcce5bec94bc70efbafa08eb6b0123509724d183c47afce394ef8d25ce351bad4dafd87e9819c3d19804",
+       "50e88c8fb5e3ddc1e1496624cab9f03bee32e6232d7d47c79e7a7daa8e85efebe30013919f537f74fa666f89e41dac2e6c229750b50fff6cee1e543d0d874509"
+      ],
+      "fate": "known",
+      "sentBy": "loyal"
+     },
+     {
+      "round": 1,
+      "from": 4,
+      "to": 1,
+      "value": "RETREAT",
+      "chain": [
+       0,
+       4
+      ],
+      "sigs": [
+       "c4513c1c22fa1b7201920a1aa22f931af7e9058f790dbcce5bec94bc70efbafa08eb6b0123509724d183c47afce394ef8d25ce351bad4dafd87e9819c3d19804",
+       "5f791d525e88c2edb77959e8b37b8d964c47cbf8d954a5a6567b4fcbd8171f7e43158251fce53a386576263276b6ee5d719f59480a6792ed9fa8634c54ebe201"
+      ],
+      "fate": "known",
+      "sentBy": "loyal"
+     },
+     {
+      "round": 1,
+      "from": 4,
+      "to": 2,
+      "value": "RETREAT",
+      "chain": [
+       0,
+       4
+      ],
+      "sigs": [
+       "c4513c1c22fa1b7201920a1aa22f931af7e9058f790dbcce5bec94bc70efbafa08eb6b0123509724d183c47afce394ef8d25ce351bad4dafd87e9819c3d19804",
+       "5f791d525e88c2edb77959e8b37b8d964c47cbf8d954a5a6567b4fcbd8171f7e43158251fce53a386576263276b6ee5d719f59480a6792ed9fa8634c54ebe201"
+      ],
+      "fate": "known",
+      "sentBy": "loyal"
+     },
+     {
+      "round": 1,
+      "from": 4,
+      "to": 3,
+      "value": "RETREAT",
+      "chain": [
+       0,
+       4
+      ],
+      "sigs": [
+       "c4513c1c22fa1b7201920a1aa22f931af7e9058f790dbcce5bec94bc70efbafa08eb6b0123509724d183c47afce394ef8d25ce351bad4dafd87e9819c3d19804",
+       "5f791d525e88c2edb77959e8b37b8d964c47cbf8d954a5a6567b4fcbd8171f7e43158251fce53a386576263276b6ee5d719f59480a6792ed9fa8634c54ebe201"
+      ],
+      "fate": "at-traitor",
+      "sentBy": "loyal"
+     }
+    ],
+    "publicKeys": [
+     "eb5008ba81a86c58e04074b69972d1a2db0639c327ed0ea2fa26a5f5f7ea760b",
+     "d9e1b66befb0b18e79728d1240475d6ca2f7722c390cff10968ab2de4b38480c",
+     "ed230a99bfecd2b8c2b2b509201763901d74e6f7e9652a93495b91dafb7aaf27",
+     "a7321deaba164d400694430951a2f066a58ffbf0a5aeb9d6ea39e55376bb5a0e",
+     "c37525fec21c0eb9a2996ff99c4321d69c11946f3c48b86c69d2ef49587b9d1b"
+    ]
+   }
+  }
+ ]
+}

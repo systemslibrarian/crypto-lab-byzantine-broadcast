@@ -1,0 +1,164 @@
+{
+  "checkedUtc": "2026-12-31",
+  "scope": "Bibliographic checks for every DOI in src/reading.json: each DOI resolves in OpenAlex (api.openalex.org/works/doi:<doi>) with the cited title, ordered authors, year, venue, volume, issue and pages. RFC 8032 has no pages or venue in OpenAlex; its DOI resolves to the RFC Editor's record. Lamport–Shostak–Pease, Bracha and Dolev–Strong were read in the owner's library copies (sections 2–4 and 6; section 2 and Fig. 1; sections 1–4); Cachin–Kursawe–Shoup and Lindell–Lysyanskaya–Rabin (catalog EP2000-0034 and EP2004-0181) by abstract and introduction; the others by OpenAlex abstract (Fischer–Lynch–Merritt by the abstract in the MaRDI portal, as OpenAlex has none). No section numbers are cited for papers not read in full.",
+  "records": [
+    {
+      "doi": "10.1145/357172.357176",
+      "title": "The Byzantine Generals Problem",
+      "authors": [
+        "Leslie Lamport",
+        "Robert E. Shostak",
+        "Marshall C. Pease"
+      ],
+      "year": 1982,
+      "openalexId": "W3137092842",
+      "venue": "ACM Transactions on Programming Languages and Systems",
+      "volume": "4",
+      "issue": "3",
+      "pages": "382-401",
+      "catalogId": null,
+      "catalogNote": "In the owner's intake folder \"04 - Upload New Papers Here\" (supplied 23 November 2026, not yet given a Paper ID); the library copy was read.",
+      "citation": "Leslie Lamport, Robert Shostak and Marshall Pease, “The Byzantine Generals Problem,” ACM Transactions on Programming Languages and Systems 4(3), 1982, pp. 382–401."
+    },
+    {
+      "doi": "10.1145/322186.322188",
+      "title": "Reaching Agreement in the Presence of Faults",
+      "authors": [
+        "Marshall C. Pease",
+        "Robert E. Shostak",
+        "Leslie Lamport"
+      ],
+      "year": 1980,
+      "openalexId": "W2126924915",
+      "venue": "Journal of the ACM",
+      "volume": "27",
+      "issue": "2",
+      "pages": "228-234",
+      "catalogId": null,
+      "catalogNote": "Not in the Master Catalog.",
+      "citation": "Marshall Pease, Robert Shostak and Leslie Lamport, “Reaching Agreement in the Presence of Faults,” Journal of the ACM 27(2), 1980, pp. 228–234."
+    },
+    {
+      "doi": "10.1007/BF01843568",
+      "title": "Easy impossibility proofs for distributed consensus problems",
+      "authors": [
+        "Michael J. Fischer",
+        "Nancy Lynch",
+        "Michael Merritt"
+      ],
+      "year": 1986,
+      "openalexId": "W2082257278",
+      "venue": "Distributed Computing",
+      "volume": "1",
+      "issue": "1",
+      "pages": "26-39",
+      "catalogId": null,
+      "catalogNote": "Not in the Master Catalog.",
+      "citation": "Michael J. Fischer, Nancy A. Lynch and Michael Merritt, “Easy Impossibility Proofs for Distributed Consensus Problems,” Distributed Computing 1(1), 1986, pp. 26–39."
+    },
+    {
+      "doi": "10.1137/0212045",
+      "title": "Authenticated Algorithms for Byzantine Agreement",
+      "authors": [
+        "Danny Dolev",
+        "H. Raymond Strong"
+      ],
+      "year": 1983,
+      "openalexId": "W2034791526",
+      "venue": "SIAM Journal on Computing",
+      "volume": "12",
+      "issue": "4",
+      "pages": "656-666",
+      "catalogId": null,
+      "catalogNote": "In the owner's intake folder \"04 - Upload New Papers Here\" (supplied 23 November 2026, not yet given a Paper ID); the library copy was read.",
+      "citation": "Danny Dolev and H. Raymond Strong, “Authenticated Algorithms for Byzantine Agreement,” SIAM Journal on Computing 12(4), 1983, pp. 656–666."
+    },
+    {
+      "doi": "10.17487/RFC8032",
+      "title": "Edwards-Curve Digital Signature Algorithm (EdDSA)",
+      "authors": [
+        "Simon Josefsson",
+        "Ilari Liusvaara"
+      ],
+      "year": 2017,
+      "openalexId": "W2507130841",
+      "venue": null,
+      "volume": null,
+      "issue": null,
+      "pages": null,
+      "catalogId": null,
+      "catalogNote": "Not in the Master Catalog.",
+      "citation": "Simon Josefsson and Ilari Liusvaara, “Edwards-Curve Digital Signature Algorithm (EdDSA),” RFC 8032, January 2017."
+    },
+    {
+      "doi": "10.1145/509907.509982",
+      "title": "On the composition of authenticated byzantine agreement",
+      "authors": [
+        "Yehuda Lindell",
+        "Anna Lysyanskaya",
+        "Tal Rabin"
+      ],
+      "year": 2002,
+      "openalexId": "W2038789445",
+      "venue": "ACM Symposium on Theory of Computing (STOC)",
+      "volume": null,
+      "issue": null,
+      "pages": "514-523",
+      "catalogId": "EP2004-0181",
+      "catalogNote": "In the Master Catalog as EP2004-0181; the library copy was read.",
+      "citation": "Yehuda Lindell, Anna Lysyanskaya and Tal Rabin, “On the Composition of Authenticated Byzantine Agreement,” STOC 2002, pp. 514–523."
+    },
+    {
+      "doi": "10.1016/0890-5401(87)90054-X",
+      "title": "Asynchronous Byzantine agreement protocols",
+      "authors": [
+        "Gabriel Filip Bracha"
+      ],
+      "year": 1987,
+      "openalexId": "W1988655303",
+      "venue": "Information and Computation",
+      "volume": "75",
+      "issue": "2",
+      "pages": "130-143",
+      "catalogId": null,
+      "catalogNote": "In the owner's intake folder \"04 - Upload New Papers Here\" (supplied 23 November 2026, not yet given a Paper ID); the library copy was read.",
+      "citation": "Gabriel Bracha, “Asynchronous Byzantine Agreement Protocols,” Information and Computation 75(2), 1987, pp. 130–143."
+    },
+    {
+      "doi": "10.1145/3149.214121",
+      "title": "Impossibility of distributed consensus with one faulty process",
+      "authors": [
+        "Michael J. Fischer",
+        "Nancy Lynch",
+        "Michael S. Paterson"
+      ],
+      "year": 1985,
+      "openalexId": "W2035362408",
+      "venue": "Journal of the ACM",
+      "volume": "32",
+      "issue": "2",
+      "pages": "374-382",
+      "catalogId": null,
+      "catalogNote": "Not in the Master Catalog.",
+      "citation": "Michael J. Fischer, Nancy A. Lynch and Michael S. Paterson, “Impossibility of Distributed Consensus with One Faulty Process,” Journal of the ACM 32(2), 1985, pp. 374–382."
+    },
+    {
+      "doi": "10.1007/s00145-005-0318-0",
+      "title": "Random Oracles in Constantinople: Practical Asynchronous Byzantine Agreement Using Cryptography",
+      "authors": [
+        "Christian Cachin",
+        "Klaus Kursawe",
+        "Victor Shoup"
+      ],
+      "year": 2005,
+      "openalexId": "W1495083464",
+      "venue": "Journal of Cryptology",
+      "volume": "18",
+      "issue": "3",
+      "pages": "219-246",
+      "catalogId": "EP2000-0034",
+      "catalogNote": "In the Master Catalog as EP2000-0034; the library copy was read.",
+      "citation": "Christian Cachin, Klaus Kursawe and Victor Shoup, “Random Oracles in Constantinople: Practical Asynchronous Byzantine Agreement Using Cryptography,” Journal of Cryptology 18(3), 2005, pp. 219–246."
+    }
+  ]
+}
