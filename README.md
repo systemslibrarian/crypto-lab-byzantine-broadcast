@@ -11,7 +11,7 @@ A commander sends an order; some generals, perhaps the commander, are traitors w
 - **Oral messages (LSP §2–3).** A traitor can report anything. Three generals cannot cope with one traitor; OM(m) works with more than 3m generals. The lab runs the three-general scenarios, shows the loyal lieutenant's identical view in LSP's Figures 1 and 2 byte for byte, checks all 16 decision rules of that message pattern against all 12 one-traitor scenarios, and runs OM(1) with four generals against all 32 behaviours of one traitor.
 - **Signed messages (LSP §4, Algorithm SM(m)).** Every order carries the signature of everyone who passed it on. Each lieutenant keeps the set V of signed orders, relays each new one while it carries fewer than m lieutenant signatures, and obeys choice(V) — the single order in V, otherwise RETREAT (Dolev and Strong's rule). Signatures are **real Ed25519** (RFC 8032, via `@noble/curves`), checked by every loyal lieutenant.
 - **Rounds (LSP §6).** SM(m) waits until T0 + k(μ + τ) for a message with k signatures: rounds 0 to m. One round fewer and a constructed schedule splits the loyal generals.
-- **Bracha's reliable broadcast (1987, Fig. 1).** No clocks: INITIAL, ECHO, READY; echo quorum ⌊(n + t)/2⌋ + 1, READY amplification t + 1, accept at 2t + 1; n = 4, t = 1 with an adversarial scheduler.
+- **Bracha's reliable broadcast (1987, Fig. 1).** No clocks: INITIAL, ECHO, READY; echo quorum ⌊(n + t)/2⌋ + 1, READY amplification t + 1, accept at 2t + 1; n = 4, t = 1 with an adversarial scheduler. Each run ends in one of four outcomes: delivered (every correct process accepted), no delivery (none did — allowed for a faulty sender, and shown apart, because agreement and totality then hold only vacuously), violated, or inconclusive (cut off by the delivery budget).
 
 Security model: each exhibit states its threat model on the page (attacker, access, trusted parts, success event, what it does not establish). Real: Ed25519 signing and verification, every protocol step, every count. Modelled: the generals, the network and the clock — everything runs inside the browser. **Not production software — a teaching demo.**
 
@@ -19,7 +19,13 @@ Security model: each exhibit states its threat model on the page (attacker, acce
 
 - What general j signs when it adds its name to an order with chain `[0, j1, …, jk]` (j = jk): ASCII `crypto-lab-byzantine-broadcast/SM/v1` (36 bytes), `0x00`, the position k as one byte (= the round it is sent in), the order as one byte (`0x01` ATTACK, `0x02` RETREAT), the chain length k + 1 as one byte, the chain ids one byte each, then every earlier signature (64 bytes each) in chain order.
 - Three-general views: lieutenant id, then `0x01`/`0x02` for the order heard from the commander and for the other lieutenant's report.
-- Keys: one fresh 32-byte Ed25519 seed per general per run from `crypto.getRandomValues`; tests inject seeded bytes.
+- Keys: one fresh 32-byte Ed25519 seed per general per run from `crypto.getRandomValues`; tests inject seeded bytes. The page hands every general every public key (trusted key distribution, assumed), and the signed bytes carry no session identifier: fresh keys per run are what stop an order from one run verifying in another.
+
+### Assumptions
+
+- Signatures prove who signed an order; they do not deliver it. The lockstep network delivers (LSP's A1–A3), and a silent commander still leaves every lieutenant with RETREAT.
+- Bracha's broadcast assumes authenticated point-to-point channels (the receiver knows the sender) and eventual delivery between correct processes; the page assumes both and builds neither.
+- Reliable broadcast is one sender's value reaching everyone or no one; it is not consensus among several proposers. Agreement means the same value, not a right one.
 
 ## Exhibits
 
@@ -27,7 +33,7 @@ Security model: each exhibit states its threat model on the page (attacker, acce
 2. **Three generals, one traitor** — LSP's Figures 1 and 2 and Figure 1's mirror under a chosen decision rule; Lieutenant 1's view byte-identical across two scenarios; all 16 rules against all 12 scenarios; then OM(1) with a fourth general.
 3. **Signed messages SM(m)** — n = 3 to 7, m up to n − 2 (m ≥ n − 1 refused), seven traitor strategies, real Ed25519 keys: every message in every round with its chain, signatures and fate; each lieutenant's V and choice; the page's checklist; the negative-claim fixture.
 4. **Why enough rounds matter** — the late chain against SM(m) and SM(m − 1) side by side, m = 1 to 5.
-5. **Bracha broadcast** — four processes, one faulty: fake READY, an equivocating sender, a starved process, a silent one; the adversary's schedule, FIFO or random order; and a deliberately broken READY threshold.
+5. **Bracha broadcast** — four processes, one faulty: fake READY, an equivocating sender, a starved process, a silent sender (no delivery), a silent receiver; the adversary's schedule, FIFO or random order; and a deliberately broken READY threshold.
 6. **Challenge** — `def build_input(oracle) -> dict:` in Python: play the traitors.
 
 ## When to Use It

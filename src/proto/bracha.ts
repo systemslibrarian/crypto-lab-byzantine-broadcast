@@ -24,8 +24,20 @@
  * Properties checked (§2): validity — if the sender is correct, every correct process
  * accepts its value; agreement — no two correct processes accept different values;
  * totality — if one correct process accepts, every correct process eventually does.
+ *
+ * OUTCOME (review of 2026-12-31, B1). Agreement and totality are conditional: when no
+ * correct process accepts anything they hold vacuously. That is allowed for a faulty
+ * sender — a silent one delivers nothing — but it is not the same result as every correct
+ * process accepting one value, so a run reports one of four outcomes:
+ *   delivered    — the run finished, every property holds, and every correct process accepted;
+ *   no-delivery  — the run finished, every property holds, and no correct process accepted
+ *                  (only possible with a faulty sender: with a correct one validity fails);
+ *   violated     — some property is false (final: an accept is never taken back);
+ *   inconclusive — the delivery budget ran out with messages still waiting. Validity and
+ *                  totality wait on eventual delivery, so they are undecided (null) unless
+ *                  already broken; agreement is null unless two accepts already differ.
  */
-import { AsyncNetwork, type Scheduler } from '../net/sim';
+import { AsyncNetwork, BudgetExhausted, type Scheduler } from '../net/sim';
 import type { Order } from './types';
 
 export type Kind = 'initial' | 'echo' | 'ready';
@@ -161,18 +173,35 @@ export interface BrachaRun {
   readonly broken: boolean;
   readonly steps: BrachaStep[];
   readonly processes: { id: number; correct: boolean; echo: Order | null; ready: Order | null; accepted: Order | null; acceptedAt: number | null }[];
-  readonly validity: boolean;
-  readonly agreement: boolean;
-  readonly totality: boolean;
+  /** null: undecided, because the run was cut off by its delivery budget (outcome 'inconclusive'). */
+  readonly validity: boolean | null;
+  readonly agreement: boolean | null;
+  readonly totality: boolean | null;
+  /** The run drained the message pool within its budget (eventual delivery observed). */
+  readonly completed: boolean;
+  readonly budget: number;
+  /** How many correct processes accepted, out of how many correct processes. */
+  readonly acceptedCount: number;
+  readonly correctCount: number;
+  readonly outcome: BrachaOutcome;
   readonly messages: number;
 }
 
+export type BrachaOutcome = 'delivered' | 'no-delivery' | 'violated' | 'inconclusive';
+
 export const BRACHA_RESILIENCE = 'Bracha’s broadcast needs t < n/3: n ≥ 3t + 1.';
+export const BRACHA_IDS = 'The sender and every faulty process must be distinct whole-number process ids from 0 to n − 1.';
 
 export function runBracha(cfg: BrachaConfig): BrachaRun {
   const { n, t, sender } = cfg;
   if (!Number.isInteger(n) || n < 1 || n > 16) throw new RangeError('n must be from 1 to 16.');
   if (!Number.isInteger(t) || t < 0 || 3 * t >= n) throw new RangeError(BRACHA_RESILIENCE);
+  // Review B3: ids are checked before anything runs. An id outside 0..n − 1 would add a
+  // phantom process (one more voice than n), and a repeated faulty id would hide a count.
+  const isId = (x: unknown): boolean => Number.isInteger(x) && (x as number) >= 0 && (x as number) < n;
+  if (!isId(sender)) throw new RangeError(BRACHA_IDS);
+  if (!Array.isArray(cfg.faulty) || !cfg.faulty.every(isId)) throw new RangeError(BRACHA_IDS);
+  if (new Set(cfg.faulty).size !== cfg.faulty.length) throw new RangeError(BRACHA_IDS);
   if (cfg.faulty.length > t) throw new RangeError(`At most t = ${t} faulty processes.`);
   const th = cfg.thresholds ?? thresholds(n, t);
   const good = thresholds(n, t);
@@ -180,7 +209,8 @@ export function runBracha(cfg: BrachaConfig): BrachaRun {
   const faulty = new Set(cfg.faulty);
   const procs = new Map<number, BrachaProcess>();
   for (let i = 0; i < n; i++) if (!faulty.has(i)) procs.set(i, new BrachaProcess(i, sender, th));
-  const net = new AsyncNetwork<BMsg>(cfg.scheduler, cfg.maxSteps ?? 20_000);
+  const budget = cfg.maxSteps ?? 20_000;
+  const net = new AsyncNetwork<BMsg>(cfg.scheduler, budget);
   let nextId = 0;
   const post = (from: number, out: Out[]): void => {
     for (const o of out) for (let to = 0; to < n; to++) net.send({ id: nextId++, from, to, kind: o.kind, value: o.value });
@@ -198,7 +228,17 @@ export function runBracha(cfg: BrachaConfig): BrachaRun {
   // and break ties with a common coin (Bracha §3–4; Cachin, Kursawe and Shoup) — not built here.
   const steps: BrachaStep[] = [];
   const acceptedAt = new Map<number, number>();
-  for (let msg = net.next(); msg; msg = net.next()) {
+  let completed = true;
+  const next = (): BMsg | undefined => {
+    try {
+      return net.next();
+    } catch (e) {
+      if (!(e instanceof BudgetExhausted)) throw e;
+      completed = false;
+      return undefined;
+    }
+  };
+  for (let msg = next(); msg; msg = next()) {
     const step = steps.length + 1;
     const p = procs.get(msg.to);
     let effect = '';
@@ -225,8 +265,19 @@ export function runBracha(cfg: BrachaConfig): BrachaRun {
   const correct = processes.filter((p) => p.correct);
   const senderCorrect = !faulty.has(sender);
   const accepted = correct.map((p) => p.accepted).filter((v): v is Order => v !== null);
-  const validity = !senderCorrect || correct.every((p) => p.accepted === cfg.value);
-  const agreement = accepted.every((v) => v === accepted[0]);
-  const totality = accepted.length === 0 || accepted.length === correct.length;
-  return { n, t, sender, senderCorrect, value: cfg.value, faulty: [...faulty].sort((a, b) => a - b), thresholds: th, broken, steps, processes, validity, agreement, totality, messages: steps.length };
+  // An accept is final, so a wrong or conflicting accept is a violation even in a run cut short.
+  const wrongAccept = senderCorrect && accepted.some((v) => v !== cfg.value);
+  const conflict = accepted.some((v) => v !== accepted[0]);
+  const validity = wrongAccept ? false : !completed ? null : !senderCorrect || correct.every((p) => p.accepted === cfg.value);
+  const agreement = conflict ? false : completed ? true : null;
+  const totality = !completed ? null : accepted.length === 0 || accepted.length === correct.length;
+  const outcome: BrachaOutcome =
+    validity === false || agreement === false || totality === false ? 'violated'
+      : !completed ? 'inconclusive'
+        : accepted.length === 0 ? 'no-delivery'
+          : 'delivered';
+  return {
+    n, t, sender, senderCorrect, value: cfg.value, faulty: [...faulty].sort((a, b) => a - b), thresholds: th, broken, steps, processes,
+    validity, agreement, totality, completed, budget, acceptedCount: accepted.length, correctCount: correct.length, outcome, messages: steps.length,
+  };
 }

@@ -228,13 +228,15 @@ test.describe('displayed claims', () => {
     await boot(page, 'dark');
     await openTab(page, /Bracha broadcast/);
     type Step = { step: number; from: number; to: number; kind: 'initial' | 'echo' | 'ready'; value: Order; effect: string };
-    type Br = { n: number; t: number; sender: number; senderCorrect: boolean; faulty: number[]; thresholds: { echo: number; ready: number; accept: number }; broken: boolean; steps: Step[]; processes: { id: number; correct: boolean; accepted: Order | null }[]; validity: boolean; agreement: boolean; totality: boolean };
+    type Br = { n: number; t: number; sender: number; senderCorrect: boolean; faulty: number[]; thresholds: { echo: number; ready: number; accept: number }; broken: boolean; steps: Step[]; processes: { id: number; correct: boolean; accepted: Order | null }[]; validity: boolean | null; agreement: boolean | null; totality: boolean | null; completed: boolean; acceptedCount: number; correctCount: number; outcome: string };
     const cases: [string, string, boolean, (d: Br) => void][] = [
       ['fake-ready', 'adversarial', false, (d) => expect(d.processes.filter((p) => p.correct).map((p) => p.accepted)).toEqual(['ATTACK', 'ATTACK', 'ATTACK'])],
       ['fake-ready', 'adversarial', true, (d) => { expect(d.validity).toBe(false); expect(d.processes.filter((p) => p.correct).map((p) => p.accepted)).toEqual(['RETREAT', 'RETREAT', 'RETREAT']); }],
       ['equivocate', 'adversarial', false, (d) => expect(d.agreement && d.totality).toBe(true)],
       ['partial', 'adversarial', false, (d) => { expect(d.steps.some((s) => s.to === 3 && s.kind === 'initial')).toBe(false); expect(d.processes[3].accepted).toBe('ATTACK'); }],
       ['silent', 'random', false, (d) => expect(d.processes.filter((p) => p.correct).every((p) => p.accepted === 'ATTACK')).toBe(true)],
+      // Review B1: a silent faulty sender — nothing is sent, so nothing can be accepted.
+      ['silent-sender', 'adversarial', false, (d) => { expect(d.steps).toHaveLength(0); expect(d.senderCorrect).toBe(false); }],
     ];
     for (const [scenario, scheduler, broken, extra] of cases) {
       await page.locator('#br-scenario').selectOption(scenario);
@@ -272,12 +274,53 @@ test.describe('displayed claims', () => {
         if (p.ready) expect(d.steps.filter((s) => s.from === id && s.kind === 'ready')).toHaveLength(d.n);
       }
       const acc = [...st.values()].map((p) => p.accepted ?? null);
-      expect(d.agreement).toBe(new Set(acc.filter(Boolean)).size <= 1);
-      expect(d.totality).toBe(acc.every((a) => a === null) || acc.every((a) => a !== null));
+      const nAcc = acc.filter((a) => a !== null).length;
+      const agreement = new Set(acc.filter(Boolean)).size <= 1;
+      const totality = nAcc === 0 || nAcc === acc.length;
+      const validity = !d.senderCorrect || acc.every((a) => a === 'ATTACK');
+      // Every curated run drains the pool: no message is left waiting (each one was replayed above).
+      expect(d.completed).toBe(true);
+      expect(d.agreement).toBe(agreement);
+      expect(d.totality).toBe(totality);
+      expect(d.validity).toBe(validity);
       extra(d);
-      await expect(page.locator('#br-out .verdict')).toHaveAttribute('data-verdict', d.validity && d.agreement && d.totality ? 'delivered' : 'broken');
+      // Review B1: four outcomes, re-derived here from the replay — no delivery is not delivered agreement.
+      const want = !validity || !agreement || !totality ? 'broken' : nAcc === 0 ? 'no-delivery' : 'delivered';
+      await expect(page.locator('#br-out .verdict')).toHaveAttribute('data-verdict', want);
+      await expect(page.locator('#br-delivery')).toHaveAttribute('data-accepted', String(nAcc));
+      await expect(page.locator('#br-delivery')).toHaveAttribute('data-correct', String(acc.length));
+      if (want === 'no-delivery') {
+        await expect(page.locator('#br-out .verdict')).toContainText('NO DELIVERY');
+        await expect(page.locator('#br-out .verdict')).toContainText('only conditionally');
+        await expect(page.locator('#br-delivery')).toContainText('Delivery: none');
+        await expect(page.locator('#br-log-empty')).toBeVisible();
+        for (const k of ['agreement', 'totality']) await expect(page.locator(`#br-properties [data-property="${k}"]`)).toHaveAttribute('data-state', 'conditional');
+        await expect(page.locator('#br-out .verdict-pass')).toHaveCount(0);
+      } else if (want === 'delivered') {
+        await expect(page.locator('#br-properties [data-state="conditional"]')).toHaveCount(0);
+      }
       if (broken) await expect(page.locator('#br-out .broken-badge')).toContainText('DELIBERATELY BROKEN');
     }
+  });
+
+  test('the assumptions are on the page: signatures do not deliver, keys need trusted distribution, no session id; broadcast is not consensus (review B2, B3)', async ({ page }) => {
+    await boot(page, 'dark');
+    await openTab(page, /Signed messages SM\(m\)/);
+    const a = page.locator('#sm-assumptions');
+    await expect(a).toBeVisible();
+    await expect(a).toContainText('they do not deliver it');
+    await expect(a).toContainText('trusted key distribution');
+    await expect(a).toContainText('no session identifier');
+    await expect(a).toContainText('draws new keys');
+    await page.locator('#panel-sm details.threat > summary').click();
+    await expect(page.locator('#panel-sm details.threat')).toContainText('trusted key distribution');
+    await openTab(page, /Bracha broadcast/);
+    await expect(page.locator('#panel-bracha .callout-caveat')).toContainText('Reliable broadcast is not consensus');
+    await page.locator('#panel-bracha details.threat > summary').click();
+    const tm = page.locator('#panel-bracha details.threat');
+    await expect(tm).toContainText('eventual delivery is assumed');
+    await expect(tm).toContainText('authenticated point-to-point channels');
+    await expect(tm).toContainText('agreement is about sameness, not correctness');
   });
 
   test('the negative claim: a traitorous commander’s one consistent order passes every check and is agreed on', async ({ page }) => {

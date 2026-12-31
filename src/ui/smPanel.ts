@@ -167,12 +167,13 @@ export function renderSmPanel(root: HTMLElement): void {
       fixture,
     ),
     note('info', 'Each message is signed with Ed25519 over a fixed encoding: a domain label, the round, the order, the chain of names so far and every earlier signature. So no one can change the order, drop or reorder a name, or replay an order in another round without breaking a loyal signature. The strategy “Loyal commander; traitors alter, repeat and delay orders” shows all three being dropped.'),
+    note('caveat', h('span', { id: 'sm-assumptions' }, 'What the signatures rest on, and what they do not do. They prove who signed an order; they do not deliver it — the lockstep network does, and a silent commander still leaves every lieutenant with RETREAT. They are only as good as the public keys: every general must hold every other general’s right key before the run (trusted key distribution), and this page simply hands the keys out. And the signed bytes carry no session identifier. Each press of “Draw fresh keys and run SM(m)” draws new keys, so an order signed in one run cannot verify in another; a real system with long-lived keys would need a session id in the signed bytes to stop an old run’s orders being replayed, and this page does not build one.')),
     threatModel({
       attacker: 'Up to m generals, possibly including the commander, sharing their keys and sending anything they like.',
       access: 'Every message delivered to a traitor, the traitors’ own keys, and the protocol’s public keys. A loyal general’s signature only by having received it.',
-      trusted: 'Ed25519 is unforgeable (LSP’s A4); messages arrive within their round (A1–A3); loyal generals follow SM(m).',
+      trusted: 'Ed25519 is unforgeable (LSP’s A4); every general already holds every other general’s correct public key (trusted key distribution, handed out by the page); messages arrive within their round (A1–A3) — the network delivers them, the signatures do not; loyal generals follow SM(m).',
       success: 'Two loyal lieutenants obey different orders, or a loyal lieutenant disobeys a loyal commander.',
-      notShown: 'That the agreed order is a good one (see the fixture), that the keys belong to the right people, real network timing, or anything with more traitors than m.',
+      notShown: 'That the agreed order is a good one (see the fixture), that the keys belong to the right people, replay of orders across sessions with long-lived keys (each run here uses fresh keys and no session id), real network timing, or anything with more traitors than m.',
     }),
   );
   render();

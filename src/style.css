@@ -334,6 +334,8 @@ html[data-theme="light"] .exhibit-strip { --strip-line: var(--control-border); }
 .verdict-fail .verdict-icon { color: var(--bad-text); }
 .verdict-alarm { background: color-mix(in oklab, var(--alarm) 20%, var(--surface)); border-color: var(--alarm); }
 .verdict-alarm .verdict-icon { color: var(--alarm-text); }
+.verdict-none { background: var(--surface); border-color: var(--text-dim); border-style: dashed; }
+.verdict-none .verdict-icon { color: var(--text-dim); }
 
 /* ---------- callouts ---------- */
 .callout {

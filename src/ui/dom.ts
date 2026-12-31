@@ -43,9 +43,9 @@ export function field(label: string, value: string, opts: { mono?: boolean; sub?
   );
 }
 
-/** A big pass/fail verdict: icon + text + color (never color alone). */
-export function verdict(state: 'pass' | 'fail' | 'alarm', text: string): HTMLElement {
-  const icon = state === 'pass' ? '✓' : state === 'alarm' ? '⚠' : '✕';
+/** A big pass/fail verdict: icon + text + color (never color alone). 'none': nothing happened to judge (no delivery, undecided). */
+export function verdict(state: 'pass' | 'fail' | 'alarm' | 'none', text: string): HTMLElement {
+  const icon = state === 'pass' ? '✓' : state === 'alarm' ? '⚠' : state === 'none' ? '○' : '✕';
   return h(
     'div',
     { class: `verdict verdict-${state}`, role: 'status' },

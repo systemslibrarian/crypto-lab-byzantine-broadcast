@@ -182,6 +182,9 @@ below 640px; plain-language "what is this / why it matters" intro before any num
 - m ≥ n − 1 traitors requested: refused (nothing left to agree).
 - Invalid or duplicated signature in a chain: message dropped, counted, shown.
 - Commander silent: lieutenants output the paper's default order (RETREAT in LSP), explained.
+- Bracha sender silent: no correct process accepts — reported as no delivery, not as agreement reached (review B1, 2026-12-31).
+- Bracha run cut off by its delivery budget: inconclusive, not a result (review B1).
+- A sender, faulty or traitor id that is not a distinct whole number in 0..n − 1: refused (review B3).
 
 ---
 
@@ -201,6 +204,7 @@ named source before it becomes a test.
 **B. SM(m):** for n = 7 and m from 0 to 5, a curated set of traitor strategies (equivocating commander, silent commander, traitors relaying selectively, traitors forwarding only one of two orders — listed in the test) plus seeded fuzzing: all loyal lieutenants end with equal V and equal choice; with a loyal commander they obey its order.
 **C. Cut-short relaying:** with one round fewer than the pinned bound, the test's constructed schedule causes disagreement.
 **D. Bracha:** n = 4, f = 1: constructed worst-case schedules plus exhaustive exploration of message orderings if feasible, else seeded fuzzing labelled as fuzzing; validity, agreement and totality each asserted.
+**D2. Bracha outcomes and ids (added after the outside review of 2026-12-31; docs/review-2026-12-31.md), worked by hand from Fig. 1:** n = 4, t = 1. A silent faulty sender: 0 deliveries, 0 of 3 accept — outcome *no delivery*, reported apart from *delivered* (agreement and totality hold only vacuously). A correct sender with a silent faulty process, FIFO: 28 deliveries, 3 of 3 accept — *delivered*. A faulty sender that sends initial and echo ATTACK to P1 and P2 and one READY to P1: with READY amplification switched off (threshold 5 > n) only P1 accepts — 1 of 3, totality false, *violated*; with Bracha's t + 1 = 2 all three accept. A faulty process that answers each message with another, its messages delivered first, budget 100: 100 deliveries all to itself, nothing accepted, every property undecided — *inconclusive*, never delivered and never broken. Broken mode (amplification 1) with the fake READY first: P0 accepts RETREAT at delivery 25, so a budget of 24 is *inconclusive* and 25 is *violated* (an accept is final). A sender or faulty id outside 0..n − 1, non-integer, or a faulty id named twice is refused before anything runs (an out-of-range sender was otherwise obeyed as a phantom fifth process); OM(m) refuses malformed traitor ids the same way.
 **E. Mutations:** (1) accept an order missing one signature in the chain; (2) signature check skipped; (3) a lieutenant relays without adding its own signature; (4) choice function differs between lieutenants; (5) Bracha READY-amplification threshold lowered by one from the pinned value.
 **F. Fail-closed named tests:** each EDGE CASE; invariant 2.
 

@@ -8,8 +8,13 @@ const N = 4;
 const T = 1;
 interface Inputs { scenario: string; scheduler: string; broken: boolean }
 
-function property(ok: boolean, key: string, good: string, bad: string): HTMLElement {
-  return h('li', { 'data-property': key, 'data-ok': String(ok) }, ok ? toneChip('optimal', good, `${key}-holds`) : toneChip('alarm', bad, `${key}-broken`));
+/** One property: holds (✓), broken (⚠), or — for a vacuous hold or a run cut short — a neutral mark (•) with the reason. */
+function property(ok: boolean | null, key: string, good: string, bad: string, neutral?: string): HTMLElement {
+  const state = ok === null ? 'undecided' : !ok ? 'broken' : neutral ? 'conditional' : 'holds';
+  const chip = state === 'broken' ? toneChip('alarm', bad, `${key}-broken`)
+    : state === 'holds' ? toneChip('optimal', good, `${key}-holds`)
+      : toneChip('ok', neutral ?? `${good} — undecided: the run was cut off by its delivery budget`, `${key}-${state}`);
+  return h('li', { 'data-property': key, 'data-ok': String(ok), 'data-state': state }, chip);
 }
 
 export function renderBrachaPanel(root: HTMLElement): void {
@@ -30,22 +35,25 @@ export function renderBrachaPanel(root: HTMLElement): void {
     const th = inp.broken ? brokenThresholds(N, T) : thresholds(N, T);
     const r: BrachaRun = runBracha({ n: N, t: T, sender: 0, value: 'ATTACK', faulty: s.faulty, strategy: s.strategy, scheduler, thresholds: th });
     const correct = r.processes.filter((p) => p.correct);
-    const anyAccepted = correct.some((p) => p.accepted);
+    const none = r.acceptedCount === 0;
     let v: HTMLElement;
-    if (!r.validity || !r.agreement || !r.totality) {
-      v = verdict('alarm', `BROKEN — ${!r.validity ? `the correct sender broadcast ATTACK and the correct processes accepted ${correct.map((p) => p.accepted ?? 'nothing').join(', ')}` : !r.agreement ? 'two correct processes accepted different values' : 'one correct process accepted and another never did'}.${r.broken ? ' One fake READY was enough, because amplification was lowered to t.' : ''}`);
+    if (r.outcome === 'violated') {
+      v = verdict('alarm', `BROKEN — ${r.validity === false ? `the correct sender broadcast ATTACK and the correct processes accepted ${correct.map((p) => p.accepted ?? 'nothing').join(', ')}` : r.agreement === false ? 'two correct processes accepted different values' : 'one correct process accepted and another never did'}.${r.broken ? ' One fake READY was enough, because amplification was lowered to t.' : ''}`);
       v.setAttribute('data-verdict', 'broken');
-    } else if (anyAccepted) {
-      v = verdict('pass', `DELIVERED RELIABLY — all ${correct.length} correct processes accepted ${correct[0].accepted}${r.senderCorrect ? ', the correct sender’s value' : ''}, after ${r.messages} deliveries in the order the scheduler chose.`);
+    } else if (r.outcome === 'delivered') {
+      v = verdict('pass', `DELIVERED RELIABLY — all ${r.correctCount} correct processes accepted ${correct[0].accepted}${r.senderCorrect ? ', the correct sender’s value' : ''}, after ${r.messages} deliveries in the order the scheduler chose.`);
       v.setAttribute('data-verdict', 'delivered');
+    } else if (r.outcome === 'no-delivery') {
+      v = verdict('none', `NO DELIVERY — none of the ${r.correctCount} correct processes accepted anything (${r.messages} deliveries). A faulty sender may do that; agreement and totality hold here only conditionally, because nobody accepted a value to disagree about. This is not the same result as every correct process accepting one value.`);
+      v.setAttribute('data-verdict', 'no-delivery');
     } else {
-      v = verdict('pass', 'NOTHING ACCEPTED — by any correct process. With a faulty sender that is allowed: all or none.');
-      v.setAttribute('data-verdict', 'none-accepted');
+      v = verdict('none', `INCONCLUSIVE — the run stopped at its budget of ${r.budget} deliveries with messages still waiting, so eventual delivery was not observed: validity and totality are undecided.`);
+      v.setAttribute('data-verdict', 'inconclusive');
     }
     out.replaceChildren(
       r.broken ? brokenBadge(`DELIBERATELY BROKEN: READY amplification at ${th.ready} (t) instead of ${T + 1} (t + 1).`) : '',
       h('p', { id: 'br-thresholds' }, `n = ${N}, t = ${T}. Echo quorum ${th.echo} (more than (n + t)/2 = ${(N + T) / 2}), READY amplification ${th.ready}${r.broken ? '' : ' (t + 1)'}, accept at ${th.accept} READY (2t + 1). ${r.senderCorrect ? 'Process 0 is the correct sender and broadcasts ATTACK.' : 'Process 0, the sender, is faulty.'}`),
-      h(
+      r.steps.length === 0 ? h('p', { id: 'br-log-empty', class: 'help' }, 'No message was sent, so there were no deliveries: the sender never spoke, and a correct process only ever answers a message.') : h(
         'div',
         { class: 'table-wrap', role: 'region', 'aria-label': 'Every delivery, in the order the scheduler chose', tabindex: '0' },
         h(
@@ -78,10 +86,15 @@ export function renderBrachaPanel(root: HTMLElement): void {
           ))),
         ),
       ),
+      h('p', { id: 'br-delivery', 'data-accepted': String(r.acceptedCount), 'data-correct': String(r.correctCount) },
+        none ? toneChip('ok', `Delivery: none — 0 of ${r.correctCount} correct processes accepted a value`, 'delivery-none')
+          : r.acceptedCount === r.correctCount ? toneChip('optimal', `Delivery: all ${r.correctCount} correct processes accepted a value`, 'delivery-all')
+            : toneChip('alarm', `Delivery: partial — ${r.acceptedCount} of ${r.correctCount} correct processes accepted a value`, 'delivery-partial'),
+      ),
       h('ul', { class: 'property-list', role: 'list', id: 'br-properties', 'aria-label': 'The three properties of reliable broadcast' },
         property(r.validity, 'validity', r.senderCorrect ? 'Validity: the correct sender’s value was accepted' : 'Validity: holds vacuously (the sender is faulty)', 'Validity broken: the correct sender’s value was not accepted'),
-        property(r.agreement, 'agreement', 'Agreement: no two correct processes accepted different values', 'Agreement broken'),
-        property(r.totality, 'totality', anyAccepted ? 'Totality: every correct process accepted' : 'Totality: no correct process accepted, so none had to', 'Totality broken: some accepted, some never did'),
+        property(r.agreement, 'agreement', 'Agreement: no two correct processes accepted different values', 'Agreement broken', none && r.completed ? 'Agreement: holds conditionally — no correct process accepted a value, so none could disagree' : undefined),
+        property(r.totality, 'totality', 'Totality: every correct process accepted', 'Totality broken: some accepted, some never did', none && r.completed ? 'Totality: holds conditionally — no correct process accepted, so none had to' : undefined),
       ),
       v,
       rawData('br-raw', 'The run as data: thresholds, every delivery and every process', r),
@@ -112,13 +125,13 @@ export function renderBrachaPanel(root: HTMLElement): void {
     describe,
     h('div', { class: 'action-row' }, run),
     out,
-    note('caveat', 'Reliable broadcast is not agreement: a faulty sender may get nothing accepted at all, and with no clock a process cannot wait for it. Asynchronous agreement needs randomness — Bracha’s own protocol tosses coins, Cachin, Kursawe and Shoup use a threshold-signature common coin — and is not built here. Fischer, Lynch and Paterson (1985) proved no deterministic protocol can do it.'),
+    note('caveat', 'Reliable broadcast is not consensus. One designated sender broadcasts one value; consensus starts with every process holding its own input and asks them all to settle on one. And a faulty sender may get nothing accepted at all — the silent-sender scenario — while with no clock a process cannot tell that from a slow sender, so it cannot stop waiting. Asynchronous agreement needs randomness — Bracha’s own protocol tosses coins, Cachin, Kursawe and Shoup use a threshold-signature common coin — and is not built here. Fischer, Lynch and Paterson (1985) proved no deterministic protocol can do it.'),
     threatModel({
       attacker: 'One faulty process (sometimes the sender) and the order of every delivery.',
       access: 'Anything the faulty process sends, to anyone, at any time; the scheduler picks which pending message arrives next.',
-      trusted: 'Every message between correct processes is eventually delivered, unaltered, and the receiver knows its sender (authenticated channels; no signatures).',
+      trusted: 'Every message between correct processes is eventually delivered, unaltered (eventual delivery is assumed, not achieved: the page simply delivers every message it holds). The receiver knows who sent each message — authenticated point-to-point channels, which in practice need pairwise keys set up beforehand; the page assumes them and uses no signatures.',
       success: 'A correct sender’s value not accepted, two correct processes accepting different values, or one accepting while another never does.',
-      notShown: 'Termination of agreement (impossible deterministically, FLP), randomized agreement, more than t faulty processes, real networks.',
+      notShown: 'Termination of agreement (impossible deterministically, FLP), randomized agreement, consensus among several proposers, that an accepted value is true or sensible (agreement is about sameness, not correctness: an equivocating sender’s ATTACK is accepted all the same), more than t faulty processes, real networks.',
     }),
   );
   render();

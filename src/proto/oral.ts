@@ -177,11 +177,16 @@ export interface OralRun {
 }
 
 export const MAX_ORAL_N = 10;
+export const ORAL_IDS = 'Traitors must be distinct whole-number general ids from 0 to n − 1.';
 
 /** Run OM(m) among n generals (general 0 commands) with the given traitors and lie function. */
 export function runOM(n: number, m: number, commanderOrder: Order, traitors: readonly number[], lie: OralLie): OralRun {
   if (!Number.isInteger(n) || n < 2 || n > MAX_ORAL_N) throw new RangeError(`n must be from 2 to ${MAX_ORAL_N}.`);
   if (!Number.isInteger(m) || m < 0 || m > n - 2) throw new RangeError('OM(m) recursion needs m ≤ n − 2.');
+  // Review B3: a traitor id outside 0..n − 1, or named twice, is a malformed run, not a quiet no-op.
+  if (!Array.isArray(traitors) || !traitors.every((g) => Number.isInteger(g) && g >= 0 && g < n) || new Set(traitors).size !== traitors.length) {
+    throw new RangeError(ORAL_IDS);
+  }
   const bad = new Set(traitors);
   const messages: OralMessage[] = [];
   /** One instance of OM(k): returns the value each lieutenant in `lts` obtains from it. */

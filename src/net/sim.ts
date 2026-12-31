@@ -32,6 +32,18 @@ export class LockstepNetwork<M extends { round: number }> {
   }
 }
 
+/**
+ * The run hit its delivery budget with messages still waiting. That is not a result:
+ * eventual delivery was not observed, so liveness (and anything that waits on it) is
+ * undecided. Callers that can report "inconclusive" catch exactly this class.
+ */
+export class BudgetExhausted extends Error {
+  constructor(readonly budget: number, readonly pending: number) {
+    super(`not finished within the budget of ${budget} deliveries (${pending} still waiting)`);
+    this.name = 'BudgetExhausted';
+  }
+}
+
 /** Picks the index of the next message to deliver from the pool. */
 export type Scheduler<M> = (pool: readonly M[], step: number) => number;
 
@@ -52,7 +64,7 @@ export class AsyncNetwork<M> {
   /** Deliver one message chosen by the scheduler; undefined when the pool is empty. */
   next(): M | undefined {
     if (this.pool.length === 0) return undefined;
-    if (this.delivered >= this.maxSteps) throw new Error(`not finished within the budget of ${this.maxSteps} deliveries`);
+    if (this.delivered >= this.maxSteps) throw new BudgetExhausted(this.maxSteps, this.pool.length);
     const i = this.scheduler(this.pool, this.delivered);
     if (!Number.isInteger(i) || i < 0 || i >= this.pool.length) throw new RangeError('The scheduler picked a message that is not in the pool.');
     this.delivered++;

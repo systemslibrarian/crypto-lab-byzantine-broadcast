@@ -4,7 +4,7 @@
  * then splits the lieutenants of an equivocating commander — so no rule passes.
  */
 import { describe, expect, it } from 'vitest';
-import { allRules, allThreeScenarios, applyRule, everyOM1FourGeneralScenario, everyRule, FIGURES, majority, NAMED_RULES, runOM, threeGenerals } from './oral';
+import { allRules, allThreeScenarios, applyRule, everyOM1FourGeneralScenario, everyRule, FIGURES, majority, NAMED_RULES, ORAL_IDS, runOM, threeGenerals } from './oral';
 import { ORDERS, type Order } from './types';
 import { seeded } from '../testing/seeded';
 
@@ -87,5 +87,16 @@ describe('OM(m) (LSP §3)', () => {
   it('FAIL-CLOSED: OM(m) refuses m > n − 2 and n outside 2..10', () => {
     expect(() => runOM(3, 2, 'ATTACK', [], () => null)).toThrow('m ≤ n − 2');
     expect(() => runOM(11, 1, 'ATTACK', [], () => null)).toThrow('n must be');
+  });
+});
+
+describe('review B3: OM(m) refuses malformed traitor ids', () => {
+  it('FAIL-CLOSED B3: a traitor id outside 0..n − 1, non-integer or named twice is refused', () => {
+    for (const traitors of [[4], [-1], [1.5], [2, 2]]) {
+      expect(() => runOM(4, 1, 'ATTACK', traitors, () => 'RETREAT'), `traitors ${traitors}`).toThrow(ORAL_IDS);
+    }
+    // Well-formed: one traitor among four, OM(1) — IC1 and IC2 (Theorem 1).
+    const ok = runOM(4, 1, 'ATTACK', [3], () => 'RETREAT');
+    expect(ok.ic1 && ok.ic2).toBe(true);
   });
 });

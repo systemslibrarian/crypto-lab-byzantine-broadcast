@@ -718,6 +718,10 @@ export async function driveAllStates(page: Page, theme: string): Promise<void> {
   await expect(page.locator('#br-out .verdict[data-verdict="delivered"]')).toHaveCount(1);
   await page.locator('#panel-bracha details.threat > summary').click();
   await scanAt('Bracha: a starved process, threat model opened');
+  await page.locator('#br-scenario').selectOption('silent-sender');
+  await page.locator('#br-run').click();
+  await expect(page.locator('#br-out .verdict[data-verdict="no-delivery"]')).toHaveCount(1);
+  await scanAt('Bracha: a silent sender, no delivery');
 
   // ── Student Python Challenge ────────────────────────────────────────────
   await openTab(page, /^Challenge$/, '#challenge');

@@ -80,6 +80,11 @@ export const BRACHA_SCENARIOS: readonly BrachaScenario[] = [
     describe: 'Process 3 never receives an initial message and is the last to hear anything. Totality: once processes 1 and 2 accept, their two READY messages (t + 1) bring process 3 along.',
   },
   {
+    id: 'silent-sender', label: 'Faulty sender that stays silent: no initial message at all', senderFaulty: true, faulty: [0], strategy: silentFaulty,
+    adversarial: fifo, adversarialText: 'there is nothing to schedule: no message is ever sent',
+    describe: 'The sender is faulty and sends nothing. No correct process has anything to echo, so none accepts — reliable broadcast allows that, and the page reports it as no delivery, not as agreement reached.',
+  },
+  {
     id: 'silent', label: 'Correct sender; process 3 is faulty and silent', senderFaulty: false, faulty: [3], strategy: silentFaulty,
     adversarial: prioritise((m) => m.to !== 1), adversarialText: 'every message to process 1 waits until nothing else is left',
     describe: 'Process 3 sends nothing. The three correct processes are exactly n − t, enough for every quorum.',
